@@ -26,3 +26,6 @@ poesia/
     └── app.js        # Controlador de la interfaz y eventos del editor
 ```
 
+## Licencia
+
+Este proyecto se distribuye bajo la [Licencia MIT](./LICENSE).
