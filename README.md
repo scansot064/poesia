@@ -26,8 +26,3 @@ poesia/
     └── app.js        # Controlador de la interfaz y eventos del editor
 ```
 
-## Publicación en GitHub Pages
-
-1. Sube el repositorio a GitHub.
-2. Ve a **Settings → Pages**.
-3. En **Build and deployment**, selecciona **Deploy from a branch** (`main` y carpeta `/ (root)`).
