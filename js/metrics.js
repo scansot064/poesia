@@ -310,7 +310,7 @@
     }
 
     // Tokenize into words (Spanish letters) and separators
-    const tokenRegex = /([A-Za-zÁÉÍÓÚÜÏÄËÖáéíóúüïäëöñÑ]+)|([^A-Za-zÁÉÍÓÚÜÏÄËÖáéíóúüïäëöñÑ]+)/g;
+    const tokenRegex = /([A-Za-zÁÉÍÓÚÜÏÄËÖáéíóúüïäëöñÑÇç]+)|([^A-Za-zÁÉÍÓÚÜÏÄËÖáéíóúüïäëöñÑÇç]+)/g;
     const tokens = [];
     let match;
     while ((match = tokenRegex.exec(line)) !== null) {
@@ -462,7 +462,7 @@
    */
   function getRhymeKeys(rawWord) {
     if (!rawWord) return { consonant: '', assonant: '', stressedWord: '' };
-    const clean = rawWord.toLowerCase().replace(/[^a-záéíóúüïñ]/g, '');
+    const clean = rawWord.toLowerCase().replace(/[^a-záéíóúüïñç]/g, '');
     if (!clean) return { consonant: '', assonant: '', stressedWord: '' };
 
     const analysis = syllabifyWord(clean, { dieresis: true, sineresis: false, hiato: true });

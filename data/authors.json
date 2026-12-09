@@ -1,0 +1,1215 @@
+{
+  "titulo": "Los 100 mejores poetas en español de todos los tiempos",
+  "total": 100,
+  "resumen": {
+    "mujeres": 24,
+    "hispanoamerica": 54
+  },
+  "poetas": [
+    {
+      "id": 1,
+      "nombre": "Gonzalo de Berceo",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "c. 1198",
+      "fallecimiento": "c. 1264",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 2,
+      "nombre": "Juan Ruiz, Arcipreste de Hita",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "c. 1283",
+      "fallecimiento": "c. 1350",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 3,
+      "nombre": "Íñigo López de Mendoza, Marqués de Santillana",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1398",
+      "fallecimiento": "1458",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 4,
+      "nombre": "Juan de Mena",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1411",
+      "fallecimiento": "1456",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 5,
+      "nombre": "Jorge Manrique",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "c. 1440",
+      "fallecimiento": "1479",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 6,
+      "nombre": "Juan del Encina",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1468",
+      "fallecimiento": "1529",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 7,
+      "nombre": "Garcilaso de la Vega",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "c. 1498",
+      "fallecimiento": "1536",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 8,
+      "nombre": "Santa Teresa de Jesús",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1515",
+      "fallecimiento": "1582",
+      "genero": "mujer",
+      "hispanoamerica": false,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 9,
+      "nombre": "Gutierre de Cetina",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1520",
+      "fallecimiento": "c. 1557",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 10,
+      "nombre": "Fray Luis de León",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1527",
+      "fallecimiento": "1591",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 11,
+      "nombre": "Alonso de Ercilla",
+      "pais": [
+        "España",
+        "Chile"
+      ],
+      "nacimiento": "1533",
+      "fallecimiento": "1594",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 12,
+      "nombre": "Fernando de Herrera",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1534",
+      "fallecimiento": "1597",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 13,
+      "nombre": "San Juan de la Cruz",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1542",
+      "fallecimiento": "1591",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 14,
+      "nombre": "Miguel de Cervantes",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1547",
+      "fallecimiento": "1616",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 15,
+      "nombre": "Luis de Góngora",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1561",
+      "fallecimiento": "1627",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 16,
+      "nombre": "Lope de Vega",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1562",
+      "fallecimiento": "1635",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 17,
+      "nombre": "Francisco de Quevedo",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1580",
+      "fallecimiento": "1645",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 18,
+      "nombre": "Conde de Villamediana (Juan de Tassis)",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1582",
+      "fallecimiento": "1622",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 19,
+      "nombre": "Pedro Calderón de la Barca",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1600",
+      "fallecimiento": "1681",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 20,
+      "nombre": "Sor Juana Inés de la Cruz",
+      "pais": [
+        "México"
+      ],
+      "nacimiento": "1648",
+      "fallecimiento": "1695",
+      "genero": "mujer",
+      "hispanoamerica": true,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 21,
+      "nombre": "Juan del Valle y Caviedes",
+      "pais": [
+        "España",
+        "Perú"
+      ],
+      "nacimiento": "c. 1645",
+      "fallecimiento": "c. 1697",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 22,
+      "nombre": "Pedro de Peralta Barnuevo",
+      "pais": [
+        "Perú"
+      ],
+      "nacimiento": "1663",
+      "fallecimiento": "1743",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Edad Media y Siglo de Oro"
+    },
+    {
+      "id": 23,
+      "nombre": "Juan Meléndez Valdés",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1754",
+      "fallecimiento": "1817",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Ilustración, Romanticismo y Posromanticismo"
+    },
+    {
+      "id": 24,
+      "nombre": "Andrés Bello",
+      "pais": [
+        "Venezuela",
+        "Chile"
+      ],
+      "nacimiento": "1781",
+      "fallecimiento": "1865",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Ilustración, Romanticismo y Posromanticismo"
+    },
+    {
+      "id": 25,
+      "nombre": "José Joaquín de Olmedo",
+      "pais": [
+        "Ecuador"
+      ],
+      "nacimiento": "1780",
+      "fallecimiento": "1847",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Ilustración, Romanticismo y Posromanticismo"
+    },
+    {
+      "id": 26,
+      "nombre": "José María Heredia",
+      "pais": [
+        "Cuba"
+      ],
+      "nacimiento": "1803",
+      "fallecimiento": "1839",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Ilustración, Romanticismo y Posromanticismo"
+    },
+    {
+      "id": 27,
+      "nombre": "José de Espronceda",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1808",
+      "fallecimiento": "1842",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Ilustración, Romanticismo y Posromanticismo"
+    },
+    {
+      "id": 28,
+      "nombre": "Gertrudis Gómez de Avellaneda",
+      "pais": [
+        "Cuba",
+        "España"
+      ],
+      "nacimiento": "1814",
+      "fallecimiento": "1873",
+      "genero": "mujer",
+      "hispanoamerica": true,
+      "periodo": "Ilustración, Romanticismo y Posromanticismo"
+    },
+    {
+      "id": 29,
+      "nombre": "José Zorrilla",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1817",
+      "fallecimiento": "1893",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Ilustración, Romanticismo y Posromanticismo"
+    },
+    {
+      "id": 30,
+      "nombre": "Carolina Coronado",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1820",
+      "fallecimiento": "1911",
+      "genero": "mujer",
+      "hispanoamerica": false,
+      "periodo": "Ilustración, Romanticismo y Posromanticismo"
+    },
+    {
+      "id": 31,
+      "nombre": "Rafael Pombo",
+      "pais": [
+        "Colombia"
+      ],
+      "nacimiento": "1833",
+      "fallecimiento": "1912",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Ilustración, Romanticismo y Posromanticismo"
+    },
+    {
+      "id": 32,
+      "nombre": "José Hernández",
+      "pais": [
+        "Argentina"
+      ],
+      "nacimiento": "1834",
+      "fallecimiento": "1886",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Ilustración, Romanticismo y Posromanticismo"
+    },
+    {
+      "id": 33,
+      "nombre": "Gustavo Adolfo Bécquer",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1836",
+      "fallecimiento": "1870",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Ilustración, Romanticismo y Posromanticismo"
+    },
+    {
+      "id": 34,
+      "nombre": "Rosalía de Castro",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1837",
+      "fallecimiento": "1885",
+      "genero": "mujer",
+      "hispanoamerica": false,
+      "periodo": "Ilustración, Romanticismo y Posromanticismo"
+    },
+    {
+      "id": 35,
+      "nombre": "Manuel González Prada",
+      "pais": [
+        "Perú"
+      ],
+      "nacimiento": "1844",
+      "fallecimiento": "1918",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Ilustración, Romanticismo y Posromanticismo"
+    },
+    {
+      "id": 36,
+      "nombre": "Adela Zamudio",
+      "pais": [
+        "Bolivia"
+      ],
+      "nacimiento": "1854",
+      "fallecimiento": "1928",
+      "genero": "mujer",
+      "hispanoamerica": true,
+      "periodo": "Ilustración, Romanticismo y Posromanticismo"
+    },
+    {
+      "id": 37,
+      "nombre": "José Martí",
+      "pais": [
+        "Cuba"
+      ],
+      "nacimiento": "1853",
+      "fallecimiento": "1895",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Modernismo y Entresiglos"
+    },
+    {
+      "id": 38,
+      "nombre": "Salvador Díaz Mirón",
+      "pais": [
+        "México"
+      ],
+      "nacimiento": "1853",
+      "fallecimiento": "1928",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Modernismo y Entresiglos"
+    },
+    {
+      "id": 39,
+      "nombre": "Manuel Gutiérrez Nájera",
+      "pais": [
+        "México"
+      ],
+      "nacimiento": "1859",
+      "fallecimiento": "1895",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Modernismo y Entresiglos"
+    },
+    {
+      "id": 40,
+      "nombre": "Julián del Casal",
+      "pais": [
+        "Cuba"
+      ],
+      "nacimiento": "1863",
+      "fallecimiento": "1893",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Modernismo y Entresiglos"
+    },
+    {
+      "id": 41,
+      "nombre": "José Asunción Silva",
+      "pais": [
+        "Colombia"
+      ],
+      "nacimiento": "1865",
+      "fallecimiento": "1896",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Modernismo y Entresiglos"
+    },
+    {
+      "id": 42,
+      "nombre": "Rubén Darío",
+      "pais": [
+        "Nicaragua"
+      ],
+      "nacimiento": "1867",
+      "fallecimiento": "1916",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Modernismo y Entresiglos"
+    },
+    {
+      "id": 43,
+      "nombre": "Amado Nervo",
+      "pais": [
+        "México"
+      ],
+      "nacimiento": "1870",
+      "fallecimiento": "1919",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Modernismo y Entresiglos"
+    },
+    {
+      "id": 44,
+      "nombre": "Enrique González Martínez",
+      "pais": [
+        "México"
+      ],
+      "nacimiento": "1871",
+      "fallecimiento": "1952",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Modernismo y Entresiglos"
+    },
+    {
+      "id": 45,
+      "nombre": "José Santos Chocano",
+      "pais": [
+        "Perú"
+      ],
+      "nacimiento": "1875",
+      "fallecimiento": "1934",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Modernismo y Entresiglos"
+    },
+    {
+      "id": 46,
+      "nombre": "Julio Herrera y Reissig",
+      "pais": [
+        "Uruguay"
+      ],
+      "nacimiento": "1875",
+      "fallecimiento": "1910",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Modernismo y Entresiglos"
+    },
+    {
+      "id": 47,
+      "nombre": "Leopoldo Lugones",
+      "pais": [
+        "Argentina"
+      ],
+      "nacimiento": "1874",
+      "fallecimiento": "1938",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Modernismo y Entresiglos"
+    },
+    {
+      "id": 48,
+      "nombre": "Manuel Machado",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1874",
+      "fallecimiento": "1947",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Modernismo y Entresiglos"
+    },
+    {
+      "id": 49,
+      "nombre": "Antonio Machado",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1875",
+      "fallecimiento": "1939",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Modernismo y Entresiglos"
+    },
+    {
+      "id": 50,
+      "nombre": "Juan Ramón Jiménez",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1881",
+      "fallecimiento": "1958",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Modernismo y Entresiglos"
+    },
+    {
+      "id": 51,
+      "nombre": "Delmira Agustini",
+      "pais": [
+        "Uruguay"
+      ],
+      "nacimiento": "1886",
+      "fallecimiento": "1914",
+      "genero": "mujer",
+      "hispanoamerica": true,
+      "periodo": "Modernismo y Entresiglos"
+    },
+    {
+      "id": 52,
+      "nombre": "Ramón López Velarde",
+      "pais": [
+        "México"
+      ],
+      "nacimiento": "1888",
+      "fallecimiento": "1921",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Modernismo y Entresiglos"
+    },
+    {
+      "id": 53,
+      "nombre": "Gabriela Mistral",
+      "pais": [
+        "Chile"
+      ],
+      "nacimiento": "1889",
+      "fallecimiento": "1957",
+      "genero": "mujer",
+      "hispanoamerica": true,
+      "periodo": "Modernismo y Entresiglos"
+    },
+    {
+      "id": 54,
+      "nombre": "Alfonsina Storni",
+      "pais": [
+        "Argentina"
+      ],
+      "nacimiento": "1892",
+      "fallecimiento": "1938",
+      "genero": "mujer",
+      "hispanoamerica": true,
+      "periodo": "Modernismo y Entresiglos"
+    },
+    {
+      "id": 55,
+      "nombre": "Juana de Ibarbourou",
+      "pais": [
+        "Uruguay"
+      ],
+      "nacimiento": "1892",
+      "fallecimiento": "1979",
+      "genero": "mujer",
+      "hispanoamerica": true,
+      "periodo": "Vanguardias y Generación del 27"
+    },
+    {
+      "id": 56,
+      "nombre": "César Vallejo",
+      "pais": [
+        "Perú"
+      ],
+      "nacimiento": "1892",
+      "fallecimiento": "1938",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Vanguardias y Generación del 27"
+    },
+    {
+      "id": 57,
+      "nombre": "Pedro Salinas",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1891",
+      "fallecimiento": "1951",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Vanguardias y Generación del 27"
+    },
+    {
+      "id": 58,
+      "nombre": "Jorge Guillén",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1893",
+      "fallecimiento": "1984",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Vanguardias y Generación del 27"
+    },
+    {
+      "id": 59,
+      "nombre": "Vicente Huidobro",
+      "pais": [
+        "Chile"
+      ],
+      "nacimiento": "1893",
+      "fallecimiento": "1948",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Vanguardias y Generación del 27"
+    },
+    {
+      "id": 60,
+      "nombre": "Gerardo Diego",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1896",
+      "fallecimiento": "1987",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Vanguardias y Generación del 27"
+    },
+    {
+      "id": 61,
+      "nombre": "Federico García Lorca",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1898",
+      "fallecimiento": "1936",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Vanguardias y Generación del 27"
+    },
+    {
+      "id": 62,
+      "nombre": "Vicente Aleixandre",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1898",
+      "fallecimiento": "1984",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Vanguardias y Generación del 27"
+    },
+    {
+      "id": 63,
+      "nombre": "Dámaso Alonso",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1898",
+      "fallecimiento": "1990",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Vanguardias y Generación del 27"
+    },
+    {
+      "id": 64,
+      "nombre": "Jorge Luis Borges",
+      "pais": [
+        "Argentina"
+      ],
+      "nacimiento": "1899",
+      "fallecimiento": "1986",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Vanguardias y Generación del 27"
+    },
+    {
+      "id": 65,
+      "nombre": "Carlos Pellicer",
+      "pais": [
+        "México"
+      ],
+      "nacimiento": "1897",
+      "fallecimiento": "1977",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Vanguardias y Generación del 27"
+    },
+    {
+      "id": 66,
+      "nombre": "José Gorostiza",
+      "pais": [
+        "México"
+      ],
+      "nacimiento": "1901",
+      "fallecimiento": "1973",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Vanguardias y Generación del 27"
+    },
+    {
+      "id": 67,
+      "nombre": "Luis Cernuda",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1902",
+      "fallecimiento": "1963",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Vanguardias y Generación del 27"
+    },
+    {
+      "id": 68,
+      "nombre": "Rafael Alberti",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1902",
+      "fallecimiento": "1999",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Vanguardias y Generación del 27"
+    },
+    {
+      "id": 69,
+      "nombre": "Nicolás Guillén",
+      "pais": [
+        "Cuba"
+      ],
+      "nacimiento": "1902",
+      "fallecimiento": "1989",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Vanguardias y Generación del 27"
+    },
+    {
+      "id": 70,
+      "nombre": "Dulce María Loynaz",
+      "pais": [
+        "Cuba"
+      ],
+      "nacimiento": "1902",
+      "fallecimiento": "1997",
+      "genero": "mujer",
+      "hispanoamerica": true,
+      "periodo": "Vanguardias y Generación del 27"
+    },
+    {
+      "id": 71,
+      "nombre": "Xavier Villaurrutia",
+      "pais": [
+        "México"
+      ],
+      "nacimiento": "1903",
+      "fallecimiento": "1950",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Vanguardias y Generación del 27"
+    },
+    {
+      "id": 72,
+      "nombre": "Pablo Neruda",
+      "pais": [
+        "Chile"
+      ],
+      "nacimiento": "1904",
+      "fallecimiento": "1973",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Vanguardias y Generación del 27"
+    },
+    {
+      "id": 73,
+      "nombre": "Ernestina de Champourcín",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1905",
+      "fallecimiento": "1999",
+      "genero": "mujer",
+      "hispanoamerica": false,
+      "periodo": "Vanguardias y Generación del 27"
+    },
+    {
+      "id": 74,
+      "nombre": "Concha Méndez",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1898",
+      "fallecimiento": "1986",
+      "genero": "mujer",
+      "hispanoamerica": false,
+      "periodo": "Vanguardias y Generación del 27"
+    },
+    {
+      "id": 75,
+      "nombre": "Miguel Hernández",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1910",
+      "fallecimiento": "1942",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Vanguardias y Generación del 27"
+    },
+    {
+      "id": 76,
+      "nombre": "José Lezama Lima",
+      "pais": [
+        "Cuba"
+      ],
+      "nacimiento": "1910",
+      "fallecimiento": "1976",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 77,
+      "nombre": "Octavio Paz",
+      "pais": [
+        "México"
+      ],
+      "nacimiento": "1914",
+      "fallecimiento": "1998",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 78,
+      "nombre": "Nicanor Parra",
+      "pais": [
+        "Chile"
+      ],
+      "nacimiento": "1914",
+      "fallecimiento": "2018",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 79,
+      "nombre": "Julia de Burgos",
+      "pais": [
+        "Puerto Rico"
+      ],
+      "nacimiento": "1914",
+      "fallecimiento": "1953",
+      "genero": "mujer",
+      "hispanoamerica": true,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 80,
+      "nombre": "Blas de Otero",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1916",
+      "fallecimiento": "1979",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 81,
+      "nombre": "Gonzalo Rojas",
+      "pais": [
+        "Chile"
+      ],
+      "nacimiento": "1916",
+      "fallecimiento": "2011",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 82,
+      "nombre": "Gloria Fuertes",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1917",
+      "fallecimiento": "1998",
+      "genero": "mujer",
+      "hispanoamerica": false,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 83,
+      "nombre": "Olga Orozco",
+      "pais": [
+        "Argentina"
+      ],
+      "nacimiento": "1920",
+      "fallecimiento": "1999",
+      "genero": "mujer",
+      "hispanoamerica": true,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 84,
+      "nombre": "Idea Vilariño",
+      "pais": [
+        "Uruguay"
+      ],
+      "nacimiento": "1920",
+      "fallecimiento": "2009",
+      "genero": "mujer",
+      "hispanoamerica": true,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 85,
+      "nombre": "Mario Benedetti",
+      "pais": [
+        "Uruguay"
+      ],
+      "nacimiento": "1920",
+      "fallecimiento": "2009",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 86,
+      "nombre": "Ida Vitale",
+      "pais": [
+        "Uruguay"
+      ],
+      "nacimiento": "1923",
+      "fallecimiento": null,
+      "genero": "mujer",
+      "hispanoamerica": true,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 87,
+      "nombre": "Claribel Alegría",
+      "pais": [
+        "Nicaragua",
+        "El Salvador"
+      ],
+      "nacimiento": "1924",
+      "fallecimiento": "2018",
+      "genero": "mujer",
+      "hispanoamerica": true,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 88,
+      "nombre": "Rosario Castellanos",
+      "pais": [
+        "México"
+      ],
+      "nacimiento": "1925",
+      "fallecimiento": "1974",
+      "genero": "mujer",
+      "hispanoamerica": true,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 89,
+      "nombre": "Ernesto Cardenal",
+      "pais": [
+        "Nicaragua"
+      ],
+      "nacimiento": "1925",
+      "fallecimiento": "2020",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 90,
+      "nombre": "Ángel González",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1925",
+      "fallecimiento": "2008",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 91,
+      "nombre": "Jaime Sabines",
+      "pais": [
+        "México"
+      ],
+      "nacimiento": "1926",
+      "fallecimiento": "1999",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 92,
+      "nombre": "Blanca Varela",
+      "pais": [
+        "Perú"
+      ],
+      "nacimiento": "1926",
+      "fallecimiento": "2009",
+      "genero": "mujer",
+      "hispanoamerica": true,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 93,
+      "nombre": "José Ángel Valente",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1929",
+      "fallecimiento": "2000",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 94,
+      "nombre": "Jaime Gil de Biedma",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1929",
+      "fallecimiento": "1990",
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 95,
+      "nombre": "Juan Gelman",
+      "pais": [
+        "Argentina"
+      ],
+      "nacimiento": "1930",
+      "fallecimiento": "2014",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 96,
+      "nombre": "Francisca Aguirre",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1930",
+      "fallecimiento": "2019",
+      "genero": "mujer",
+      "hispanoamerica": false,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 97,
+      "nombre": "Alejandra Pizarnik",
+      "pais": [
+        "Argentina"
+      ],
+      "nacimiento": "1936",
+      "fallecimiento": "1972",
+      "genero": "mujer",
+      "hispanoamerica": true,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 98,
+      "nombre": "José Emilio Pacheco",
+      "pais": [
+        "México"
+      ],
+      "nacimiento": "1939",
+      "fallecimiento": "2014",
+      "genero": "hombre",
+      "hispanoamerica": true,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 99,
+      "nombre": "Pere Gimferrer",
+      "pais": [
+        "España"
+      ],
+      "nacimiento": "1945",
+      "fallecimiento": null,
+      "genero": "hombre",
+      "hispanoamerica": false,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    },
+    {
+      "id": 100,
+      "nombre": "Gioconda Belli",
+      "pais": [
+        "Nicaragua"
+      ],
+      "nacimiento": "1948",
+      "fallecimiento": null,
+      "genero": "mujer",
+      "hispanoamerica": true,
+      "periodo": "Siglo XX y Voces Contemporáneas"
+    }
+  ]
+}

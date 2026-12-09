@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Corpus de poesía española",
+  "type": "object",
+  "required": ["schemaVersion", "source", "poems"],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "source": {
+      "type": "object",
+      "required": ["name", "url"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false
+    },
+    "poems": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/poem"
+      }
+    }
+  },
+  "$defs": {
+    "poem": {
+      "type": "object",
+      "required": ["id", "title", "author", "period", "text", "license", "source"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^eswikisource:[0-9]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "period": {
+          "type": ["string", "null"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license": {
+          "type": "object",
+          "required": ["name", "url", "verified"],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "verified": {
+              "const": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "source": {
+          "type": "object",
+          "required": ["url", "pageId", "revisionId", "retrievedAt"],
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "pageId": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revisionId": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "retrievedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

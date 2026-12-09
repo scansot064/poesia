@@ -93,7 +93,7 @@
     if (/[kw]/i.test(word)) return false;
     if (/(sh|th|wh|ck|ph|ght|tion|tt|ss|ff|pp|gg|bb|dd|zz)/i.test(word)) return false;
     // Las palabras españolas terminan en vocal o en d, l, n, r, s, z, x, j, y
-    if (!/[a-záéíóúüñdlnrszxjy]$/i.test(word)) return false;
+    if (!/[a-záéíóúüñçdlnrszxjy]$/i.test(word)) return false;
     // Filtrar ruido residual de corpus web (frecuencia < 0.05 por millón)
     if (freq !== null && freq < 0.05) return false;
     return true;
@@ -101,7 +101,7 @@
 
   async function fetchRhymes({ word, rhymeMode, topic }) {
     const metrics = global.PoeticaMetrics;
-    const cleanWord = (word || '').trim().toLowerCase().replace(/[^a-záéíóúüïñ]/g, '');
+    const cleanWord = (word || '').trim().toLowerCase().replace(/[^a-záéíóúüïñç]/g, '');
     if (!cleanWord) {
       return { words: [], endingLabel: '—', source: 'none' };
     }
@@ -143,7 +143,7 @@
       if (!w || typeof w !== 'string') return;
       const normalized = w.trim().toLowerCase();
       if (!normalized || normalized.includes(' ') || seen.has(normalized)) return;
-      if (!/^[a-záéíóúüñ]+$/i.test(normalized)) return;
+      if (!/^[a-záéíóúüñç]+$/i.test(normalized)) return;
 
       const freq = parseFrequency(tags);
       if (tags && !isLikelySpanishWord(normalized, freq)) return;

@@ -127,6 +127,57 @@ body {
   flex-wrap: wrap;
 }
 
+/* Mode tabs */
+.mode-tabs {
+  max-width: 1440px;
+  margin: 1.25rem auto 0;
+  padding: 0 1.25rem;
+  display: flex;
+  gap: 0.35rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.mode-tab {
+  position: relative;
+  min-height: 46px;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 10px 10px 0 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.mode-tab:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.mode-tab[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.mode-tab[aria-selected="true"]::after {
+  position: absolute;
+  right: 0.8rem;
+  bottom: -1px;
+  left: 0.8rem;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--accent);
+  content: "";
+}
+
+.mode-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -185,20 +236,35 @@ body {
 
 /* Main layout */
 .app-layout {
-  max-width: 1320px;
-  margin: 1.25rem auto;
+  max-width: 1440px;
+  margin: 0 auto;
   padding: 0 1.25rem;
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "authors authors"
+    "controls controls"
+    "editor scansion";
+  gap: 1rem;
   align-items: start;
 }
 
-.editor-column,
-.sidebar-column {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+.app-layout[data-mode="creation"] {
+  grid-template-areas:
+    "controls controls"
+    "editor scansion"
+    "rhyme rhyme";
+}
+
+.authors-card { grid-area: authors; }
+.controls-card { grid-area: controls; }
+.editor-card { grid-area: editor; }
+.scansion-card { grid-area: scansion; }
+.rhyme-card { grid-area: rhyme; }
+
+.app-layout[data-mode="creation"] .authors-card,
+.app-layout[data-mode="historical"] .rhyme-card {
+  display: none;
 }
 
 .card {
@@ -227,9 +293,10 @@ body {
 /* Controls */
 .controls-grid {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 0.9rem;
-  margin-bottom: 0.9rem;
+  grid-template-columns: minmax(210px, 1.15fr) minmax(170px, 0.85fr) minmax(260px, 1.4fr);
+  gap: 1rem;
+  margin-bottom: 0.65rem;
+  align-items: start;
 }
 
 .control-group {
@@ -264,6 +331,45 @@ input[type="text"]:focus,
 .poem-textarea:focus {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
+}
+
+.authors-card {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  align-items: end;
+}
+
+.authors-card.has-sections {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.authors-card > .card-header-row,
+.authors-card > .author-catalog-status,
+.authors-card > .guide-description {
+  grid-column: 1 / -1;
+}
+
+.authors-card > .card-header-row {
+  margin-bottom: 0;
+}
+
+.authors-card .author-select-group {
+  margin-top: 0;
+}
+
+.authors-card .author-catalog-status,
+.authors-card .guide-description {
+  margin: 0;
+}
+
+.authors-card #author-details {
+  margin-top: -0.5rem;
+}
+
+#author-section-group[hidden],
+#work-source[hidden] {
+  display: none;
 }
 
 /* Licenses toggles */
@@ -438,6 +544,35 @@ input[type="text"]:focus,
   resize: vertical;
 }
 
+.app-layout[data-mode="historical"] .poem-textarea {
+  overflow-y: hidden;
+  resize: none;
+}
+
+.poem-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.poem-pagination[hidden] {
+  display: none;
+}
+
+.poem-page-status {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.poem-pagination button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 .editor-footer {
   margin-top: 0.65rem;
   display: flex;
@@ -608,6 +743,42 @@ input[type="text"]:focus,
   color: var(--text-muted);
 }
 
+.guide-card {
+  min-width: 0;
+  padding-left: 1rem;
+  border-left: 1px solid var(--border);
+}
+
+.guide-card .card-header-row {
+  margin-bottom: 0.35rem;
+}
+
+.guide-card .guide-description {
+  margin-bottom: 0.5rem;
+}
+
+.author-select-group {
+  margin-top: 0.75rem;
+}
+
+.author-section-group[hidden] {
+  display: none;
+}
+
+.author-catalog-status {
+  margin: 0.75rem 0 0.4rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.author-wikisource-link {
+  margin-top: 0.2rem;
+}
+
+.author-wikisource-link[hidden] {
+  display: none;
+}
+
 .guide-specs {
   display: flex;
   flex-wrap: wrap;
@@ -762,7 +933,7 @@ input[type="text"]:focus,
 
 /* Footer */
 .app-footer {
-  max-width: 1320px;
+  max-width: 1440px;
   margin: 1.5rem auto 2rem;
   padding: 0 1.25rem;
   text-align: center;
@@ -782,13 +953,85 @@ input[type="text"]:focus,
 /* Responsive */
 @media (max-width: 960px) {
   .app-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "authors authors"
+      "controls controls"
+      "editor editor"
+      "scansion scansion";
+  }
+  .app-layout[data-mode="creation"] {
+    grid-template-areas:
+      "controls controls"
+      "editor editor"
+      "scansion scansion"
+      "rhyme rhyme";
+  }
+  .controls-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .guide-card {
+    grid-column: 1 / -1;
+    padding: 0.85rem 0 0;
+    border-top: 1px solid var(--border);
+    border-left: 0;
   }
 }
 
 @media (max-width: 600px) {
+  .mode-tabs {
+    margin-top: 0.75rem;
+    padding: 0 0.75rem;
+  }
+  .mode-tab {
+    flex: 1;
+    padding: 0.6rem 0.4rem;
+    font-size: 0.82rem;
+  }
+  .app-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "authors"
+      "controls"
+      "editor"
+      "scansion";
+    gap: 0.75rem;
+    padding: 0 0.75rem;
+  }
+  .app-layout[data-mode="creation"] {
+    grid-template-areas:
+      "controls"
+      "editor"
+      "scansion"
+      "rhyme";
+  }
+  .card {
+    padding: 0.9rem;
+  }
+  .authors-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .authors-card.has-sections {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .controls-grid {
     grid-template-columns: 1fr;
+  }
+  .guide-card {
+    grid-column: auto;
+  }
+  .editor-footer {
+    align-items: flex-start;
+  }
+  .poem-pagination {
+    gap: 0.4rem;
+  }
+  .poem-pagination .btn {
+    padding: 0.45rem 0.6rem;
+    font-size: 0.8rem;
+  }
+  .poem-page-status {
+    font-size: 0.72rem;
   }
   .scansion-row {
     grid-template-columns: 22px minmax(0, 1fr);
