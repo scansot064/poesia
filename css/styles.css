@@ -305,6 +305,177 @@ body {
   gap: 0.35rem;
 }
 
+.stanza-mode-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.stanza-mode-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 10px;
+  background: var(--surface-alt);
+}
+
+.stanza-mode-tab {
+  min-height: 40px;
+  padding: 0.55rem 0.8rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stanza-mode-tab:hover {
+  color: var(--text);
+}
+
+.stanza-mode-tab[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.stanza-mode-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.stanza-mode-panel[hidden] {
+  display: none;
+}
+
+.controls-grid-common {
+  grid-template-columns:
+    minmax(210px, 0.8fr)
+    minmax(180px, 0.7fr)
+    minmax(260px, 1.4fr);
+}
+
+.custom-stanza-config {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.custom-stanza-config .control-group {
+  flex: 0 0 190px;
+}
+
+.custom-stanza-hint {
+  max-width: 720px;
+  margin: 0 0 0.55rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.custom-verse-heading,
+.custom-verse-row {
+  display: grid;
+  grid-template-columns:
+    3.5rem
+    minmax(110px, 0.65fr)
+    minmax(140px, 0.65fr)
+    minmax(310px, 1.7fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.custom-verse-heading {
+  padding: 0 0.65rem 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.custom-verse-row {
+  padding: 0.35rem 0.65rem;
+  border-top: 1px solid var(--border);
+}
+
+.custom-verse-number {
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.custom-verse-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.custom-verse-field input[type="number"] {
+  max-width: 6rem;
+}
+
+.custom-verse-field .custom-field-label {
+  display: none;
+}
+
+.custom-rhyme-mode-group {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.custom-rhyme-mode-group legend {
+  display: none;
+}
+
+.custom-rhyme-mode-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.custom-rhyme-mode-option:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.custom-rhyme-mode-option input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.custom-verse-rhyme:disabled {
+  opacity: 0.55;
+}
+
+.custom-stanza-summary {
+  margin: 0.75rem 0 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+.custom-stanza-summary.is-invalid {
+  color: var(--warn);
+}
+
 .control-group label,
 .label-small {
   font-size: 0.78rem;
@@ -314,8 +485,19 @@ body {
   letter-spacing: 0.03em;
 }
 
+.control-group .flexible-syllables-toggle {
+  align-self: flex-start;
+  margin-top: 0.2rem;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 select,
-input[type="text"] {
+input[type="text"],
+input[type="number"] {
   width: 100%;
   padding: 0.55rem 0.75rem;
   border-radius: 9px;
@@ -328,6 +510,7 @@ input[type="text"] {
 
 select:focus,
 input[type="text"]:focus,
+input[type="number"]:focus,
 .poem-textarea:focus {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
@@ -464,6 +647,21 @@ input[type="text"]:focus,
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0);
+}
+
+.control-group .flexible-syllables-toggle .hover-balloon {
+  left: 0;
+  transform: translateY(4px);
+}
+
+.control-group .flexible-syllables-toggle:hover .hover-balloon,
+.control-group .flexible-syllables-toggle:focus-within .hover-balloon {
+  transform: translateY(0);
+}
+
+.control-group .flexible-syllables-toggle .hover-balloon::before {
+  left: 24px;
+  transform: rotate(45deg);
 }
 
 @media (max-width: 600px) {
@@ -970,6 +1168,9 @@ input[type="text"]:focus,
   .controls-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
+  .controls-grid-common {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
   .guide-card {
     grid-column: 1 / -1;
     padding: 0.85rem 0 0;
@@ -1016,6 +1217,64 @@ input[type="text"]:focus,
   }
   .controls-grid {
     grid-template-columns: 1fr;
+  }
+  .stanza-mode-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .stanza-mode-tabs {
+    width: 100%;
+  }
+  .stanza-mode-tab {
+    flex: 1;
+    padding: 0.5rem 0.35rem;
+    font-size: 0.76rem;
+  }
+  .controls-grid-common {
+    grid-template-columns: 1fr;
+  }
+  .custom-stanza-config {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .custom-stanza-config .control-group {
+    flex-basis: auto;
+  }
+  .custom-verse-heading,
+  .custom-verse-row {
+    grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 0.4rem;
+  }
+  .custom-verse-heading {
+    display: none;
+  }
+  .custom-verse-field {
+    gap: 0.3rem;
+  }
+  .custom-verse-field .custom-field-label {
+    display: inline;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+  .custom-verse-field input[type="number"] {
+    max-width: 4.5rem;
+  }
+  .custom-rhyme-mode-group {
+    grid-column: 2 / -1;
+    gap: 0.25rem;
+  }
+  .custom-rhyme-mode-group legend {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.15rem;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+  }
+  .custom-rhyme-mode-option {
+    gap: 0.2rem;
+    padding: 0.28rem 0.35rem;
+    font-size: 0.7rem;
   }
   .guide-card {
     grid-column: auto;

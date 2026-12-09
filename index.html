@@ -115,47 +115,122 @@
 
     <!-- Configuración métrica y guía de la forma -->
     <section class="card controls-card" aria-label="Configuración métrica">
-      <div class="controls-grid">
-        <div class="control-group">
-          <label for="stanza-select">Estrofa o forma</label>
-          <select id="stanza-select">
-            <option value="libre">Verso libre (sin canon fijo)</option>
-            <option value="cuarteto" selected>Cuarteto (11 síl. · ABBA)</option>
-            <option value="serventesio">Serventesio (11 síl. · ABAB)</option>
-            <option value="redondilla">Redondilla (8 síl. · abba)</option>
-            <option value="cuarteta">Cuarteta (8 síl. · abab)</option>
-            <option value="copla">Copla (8 síl. · -a-a asonante)</option>
-            <option value="pareado">Pareado (2 versos · AA)</option>
-            <option value="terceto">Terceto (11 síl. · ABA)</option>
-            <option value="lira">Lira (7-11-7-7-11 · aBabB)</option>
-            <option value="quintilla">Quintilla (8 síl. · ababa)</option>
-            <option value="sexteto">Sexteto (11 síl. · ABABCC)</option>
-            <option value="octava_real">Octava real (11 síl. · ABABABCC)</option>
-            <option value="decima">Décima espinela (8 síl. · abbaaccddc)</option>
-            <option value="soneto">Soneto clásico (11 síl. · ABBA ABBA CDC DCD)</option>
-            <option value="romance">Romance (8 síl. · -a-a... asonante)</option>
-            <option value="haiku">Haiku (5-7-5 · sin rima)</option>
-          </select>
+      <div class="stanza-mode-header">
+        <div class="stanza-mode-tabs" role="tablist" aria-label="Tipo de estrofa">
+          <button
+            id="common-stanza-tab"
+            class="stanza-mode-tab"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="common-stanza-panel"
+            tabindex="0"
+            data-stanza-mode="common"
+          >
+            Tipos de estrofa comunes
+          </button>
+          <button
+            id="custom-stanza-tab"
+            class="stanza-mode-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="custom-stanza-panel"
+            tabindex="-1"
+            data-stanza-mode="custom"
+          >
+            Personalizar estrofa
+          </button>
         </div>
 
-        <div class="control-group">
-          <label for="rhyme-select">Tipo de rima</label>
-          <select id="rhyme-select">
-            <option value="consonante">Consonante</option>
-            <option value="asonante">Asonante</option>
-            <option value="libre">Libre / Sin exigir rima</option>
-          </select>
-        </div>
-
-        <div class="guide-card" aria-live="polite">
-          <div class="card-header-row">
-            <h2 id="guide-title">Cuarteto</h2>
-            <span id="guide-scheme" class="scheme-pill">ABBA</span>
-          </div>
-          <p id="guide-description" class="guide-description"></p>
-          <div id="guide-specs" class="guide-specs"></div>
-        </div>
       </div>
+
+      <section
+        id="common-stanza-panel"
+        class="stanza-mode-panel"
+        role="tabpanel"
+        aria-labelledby="common-stanza-tab"
+        tabindex="0"
+      >
+        <div class="controls-grid controls-grid-common">
+          <div class="control-group">
+            <label for="stanza-select">Estrofa o forma</label>
+            <select id="stanza-select">
+              <option value="libre">Verso libre (sin canon fijo)</option>
+              <option value="cuarteto" selected>Cuarteto (11 síl. · ABBA)</option>
+              <option value="serventesio">Serventesio (11 síl. · ABAB)</option>
+              <option value="redondilla">Redondilla (8 síl. · abba)</option>
+              <option value="cuarteta">Cuarteta (8 síl. · abab)</option>
+              <option value="copla">Copla (8 síl. · -a-a asonante)</option>
+              <option value="seguidilla">Seguidilla (7-5-7-5 · -a-a asonante)</option>
+              <option value="seguidilla_compuesta">Seguidilla compuesta (7 versos · -a-a-b-b)</option>
+              <option value="pareado">Pareado (2 versos · AA)</option>
+              <option value="terceto">Terceto (11 síl. · ABA)</option>
+              <option value="lira">Lira (7-11-7-7-11 · aBabB)</option>
+              <option value="quintilla">Quintilla (8 síl. · ababa)</option>
+              <option value="sexteto">Sexteto (11 síl. · ABABCC)</option>
+              <option value="octava_real">Octava real (11 síl. · ABABABCC)</option>
+              <option value="decima">Décima espinela (8 síl. · abbaaccddc)</option>
+              <option value="soneto">Soneto clásico (11 síl. · ABBA ABBA CDC DCD)</option>
+              <option value="romance">Romance (8 síl. · -a-a... asonante)</option>
+              <option value="haiku">Haiku (5-7-5 · sin rima)</option>
+            </select>
+            <label class="toggle-chip flexible-syllables-toggle" for="flexible-syllables">
+              <input type="checkbox" id="flexible-syllables" aria-describedby="flexible-syllables-help" />
+              <span>¡Flexibiliza!</span>
+              <span id="flexible-syllables-help" class="hover-balloon" role="tooltip">
+                Da como válida la forma con ±1 sílaba.
+              </span>
+            </label>
+          </div>
+
+          <div class="control-group">
+            <label for="rhyme-select">Tipo de rima</label>
+            <select id="rhyme-select">
+              <option value="consonante">Consonante</option>
+              <option value="asonante">Asonante</option>
+              <option value="libre">Libre / Sin exigir rima</option>
+            </select>
+          </div>
+
+          <div class="guide-card" aria-live="polite">
+            <div class="card-header-row">
+              <h2 id="guide-title">Cuarteto</h2>
+              <span id="guide-scheme" class="scheme-pill">ABBA</span>
+            </div>
+            <p id="guide-description" class="guide-description"></p>
+            <div id="guide-specs" class="guide-specs"></div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="custom-stanza-panel"
+        class="stanza-mode-panel custom-stanza-panel"
+        role="tabpanel"
+        aria-labelledby="custom-stanza-tab"
+        tabindex="0"
+        hidden
+      >
+        <div class="custom-stanza-config">
+          <div class="control-group">
+            <label for="custom-verse-count">Versos por estrofa</label>
+            <select id="custom-verse-count"></select>
+          </div>
+          <p class="custom-stanza-hint">
+            Repite el patrón en cada estrofa. Usa la misma letra para agrupar versos
+            que riman; el tipo de rima se elige para cada verso.
+          </p>
+        </div>
+        <div class="custom-verse-heading" aria-hidden="true">
+          <span>Verso</span>
+          <span>Sílabas</span>
+          <span>Grupo de rima</span>
+          <span>Tipo de rima</span>
+        </div>
+        <div id="custom-verse-pattern" class="custom-verse-pattern"></div>
+        <p id="custom-stanza-summary" class="custom-stanza-summary" aria-live="polite"></p>
+      </section>
 
       <!-- Licencias métricas -->
       <div class="licenses-bar" role="group" aria-label="Licencias métricas">

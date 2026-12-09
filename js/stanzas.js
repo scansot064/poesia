@@ -38,6 +38,7 @@
       verseCount: 4,
       syllables: [11, 11, 11, 11],
       scheme: ['A', 'B', 'B', 'A'],
+      repeatable: true,
       description:
         'Estrofa de cuatro versos de arte mayor (normalmente endecasílabos, 11 sílabas) con rima consonante abrazada (ABBA).',
       sampleTitle: 'A la noche',
@@ -52,6 +53,7 @@
       verseCount: 4,
       syllables: [11, 11, 11, 11],
       scheme: ['A', 'B', 'A', 'B'],
+      repeatable: true,
       description:
         'Estrofa de cuatro versos de arte mayor (endecasílabos, 11 sílabas) con rima consonante cruzada o alterna (ABAB).',
       sampleTitle: 'Caminante',
@@ -66,6 +68,7 @@
       verseCount: 4,
       syllables: [8, 8, 8, 8],
       scheme: ['a', 'b', 'b', 'a'],
+      repeatable: true,
       description:
         'Estrofa de cuatro versos octosílabos (8 sílabas, arte menor) con rima consonante abrazada (abba). Muy usada en el teatro clásico.',
       sampleTitle: 'Sombra y luz',
@@ -80,6 +83,7 @@
       verseCount: 4,
       syllables: [8, 8, 8, 8],
       scheme: ['a', 'b', 'a', 'b'],
+      repeatable: true,
       description:
         'Estrofa de cuatro versos octosílabos (8 sílabas) con rima consonante alterna (abab).',
       sampleTitle: 'Luz de abril',
@@ -94,11 +98,42 @@
       verseCount: 4,
       syllables: [8, 8, 8, 8],
       scheme: ['-', 'a', '-', 'a'],
+      repeatable: true,
       description:
         'Estrofa popular de cuatro versos octosílabos (8 sílabas). Riman en asonante los pares (2.º y 4.º) y quedan sueltos los impares.',
       sampleTitle: 'Copla del camino',
       sample:
         'A la orilla de aquel río\nme puse a mirar el agua,\ny vi pasar mis recuerdos\ncomo nubes de la nada.'
+    },
+    seguidilla: {
+      id: 'seguidilla',
+      name: 'Seguidilla',
+      schemeLabel: '-a-a',
+      defaultRhyme: 'asonante',
+      verseCount: 4,
+      syllables: [7, 5, 7, 5],
+      scheme: ['-', 'a', '-', 'a'],
+      repeatable: true,
+      description:
+        'Estrofa de cuatro versos: heptasílabos los impares, pentasílabos los pares; estos últimos riman en asonante.',
+      sampleTitle: 'Seguidilla del agua',
+      sample:
+        'Por la cuesta sombría\nCanta la fuente\nCruza lento el camino\nbajo la nieve.'
+    },
+    seguidilla_compuesta: {
+      id: 'seguidilla_compuesta',
+      name: 'Seguidilla compuesta',
+      schemeLabel: '-a-a-b-b',
+      defaultRhyme: 'asonante',
+      verseCount: 7,
+      syllables: [7, 5, 7, 5, 5, 7, 5],
+      scheme: ['-', 'a', '-', 'a', 'b', '-', 'b'],
+      repeatable: true,
+      description:
+        'Seguidilla de siete versos: añade a la simple dos pentasílabos asonantes separados por un heptasílabo suelto.',
+      sampleTitle: 'Seguidilla compuesta',
+      sample:
+        'Por la cuesta sombría\nCanta la fuente\nCruza lento el camino\nbajo la nieve\nSuena guitarra\nluna guarda el silencio\nbajo las ramas.'
     },
     pareado: {
       id: 'pareado',
@@ -108,6 +143,7 @@
       verseCount: 2,
       syllables: null,
       scheme: ['A', 'A'],
+      repeatable: true,
       description:
         'Estrofa de dos versos que riman entre sí (AA o aa). Pueden tener cualquier medida, aunque suelen compartir el número de sílabas.',
       sampleTitle: 'Breve sentencia',
@@ -122,6 +158,7 @@
       verseCount: 3,
       syllables: [11, 11, 11],
       scheme: ['A', 'B', 'A'],
+      repeatable: true,
       description:
         'Estrofa de tres versos de arte mayor (11 sílabas), normalmente con rima consonante ABA (o encadenados ABA BCB CDC).',
       sampleTitle: 'Terceto',
@@ -136,6 +173,7 @@
       verseCount: 5,
       syllables: [7, 11, 7, 7, 11],
       scheme: ['a', 'B', 'a', 'b', 'B'],
+      repeatable: true,
       description:
         'Estrofa de cinco versos que combina heptasílabos (7) y endecasílabos (11) con esquema aBabB y rima consonante.',
       sampleTitle: 'Vida retirada',
@@ -150,6 +188,7 @@
       verseCount: 5,
       syllables: [8, 8, 8, 8, 8],
       scheme: ['a', 'b', 'a', 'b', 'a'],
+      repeatable: true,
       description:
         'Estrofa de cinco versos de arte menor (8 sílabas) con dos rimas consonantes, sin tres versos seguidos con la misma rima.',
       sampleTitle: 'Quintilla',
@@ -164,6 +203,7 @@
       verseCount: 6,
       syllables: [11, 11, 11, 11, 11, 11],
       scheme: ['A', 'B', 'A', 'B', 'C', 'C'],
+      repeatable: true,
       description:
         'Estrofa de seis versos endecasílabos (11 sílabas) con rima consonante, frecuentemente con esquema ABABCC.',
       sampleTitle: 'Sexteto de otoño',
@@ -178,11 +218,12 @@
       verseCount: 8,
       syllables: [11, 11, 11, 11, 11, 11, 11, 11],
       scheme: ['A', 'B', 'A', 'B', 'A', 'B', 'C', 'C'],
+      repeatable: true,
       description:
         'Estrofa épica de ocho versos endecasílabos (11 sílabas) con rima consonante ABABABCC.',
       sampleTitle: 'Octava',
       sample:
-        'Cerca del Tajo, en soledad amena,\nde verdes sauces hay una espesura,\ntoda de hiedra revestida y llena,\nque por el tronco va hasta el altura,\ny así la teje arriba y encadena,\nque el sol no halla paso a la verdura;\nel agua baña el prado con sonido,\nalegrando la hierba y el oído.'
+        'Cerca del Tajo en soledad amena\nde verdes sauces hay una espesura,\ntoda de yedra revestida y llena,\nque por el tronco va hasta la altura,\ny así la teje arriba y encadena,\nque el sol no halla paso a la verdura;\nel agua baña el prado con sonido\nalegrando la vista y el oído.'
     },
     decima: {
       id: 'decima',
@@ -192,6 +233,7 @@
       verseCount: 10,
       syllables: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8],
       scheme: ['a', 'b', 'b', 'a', 'a', 'c', 'c', 'd', 'd', 'c'],
+      repeatable: true,
       description:
         'Estrofa de diez versos octosílabos (8 sílabas) con rima consonante abbaaccddc y una pausa de sentido tras el cuarto verso.',
       sampleTitle: 'Décima',
@@ -247,76 +289,139 @@
    * Evalúa los versos analizados frente a la estrofa y el tipo de rima elegidos.
    * Devuelve una guía orientativa por verso y un resumen general no categórico.
    */
-  function evaluatePoem(analyzedLines, stanzaId, rhymeMode) {
-    const stanza = STANZAS[stanzaId] || STANZAS.libre;
+  function evaluatePoem(
+    analyzedLines,
+    stanzaId,
+    rhymeMode,
+    customStanza,
+    syllableTolerance = 0
+  ) {
+    const stanza =
+      stanzaId === 'custom' && customStanza
+        ? customStanza
+        : STANZAS[stanzaId] || STANZAS.libre;
     const metrics = global.PoeticaMetrics;
 
     const verses = analyzedLines.filter((l) => !l.isBlank);
     const totalVerses = verses.length;
+    const poemStanzas = [];
+    let currentStanza = [];
+    analyzedLines.forEach((line) => {
+      if (line.isBlank) {
+        if (currentStanza.length > 0) {
+          poemStanzas.push(currentStanza);
+          currentStanza = [];
+        }
+      } else {
+        currentStanza.push(line);
+      }
+    });
+    if (currentStanza.length > 0) poemStanzas.push(currentStanza);
 
-    // Assign detected rhyme letters across all non-blank verses
-    const rhymeGroups = new Map(); // rhymeKey -> letter index
-    let nextLetterIdx = 0;
+    const stanzaGroups = stanza.repeatable && stanza.verseCount
+      ? poemStanzas.flatMap((poemStanza) => {
+          const groups = [];
+          for (let i = 0; i < poemStanza.length; i += stanza.verseCount) {
+            groups.push(poemStanza.slice(i, i + stanza.verseCount));
+          }
+          return groups;
+        })
+      : [verses];
+    const verseEntries = stanza.repeatable
+      ? stanzaGroups.flatMap((group, stanzaIndex) =>
+          group.map((verse, stanzaVerseIndex) => ({
+            verse,
+            stanzaIndex,
+            stanzaVerseIndex
+          }))
+        )
+      : verses.map((verse, stanzaVerseIndex) => ({
+          verse,
+          stanzaIndex: 0,
+          stanzaVerseIndex
+        }));
+
+    // Rhyme labels restart for each independent stanza.
+    const rhymeGroupsByStanza = new Map();
     const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
-    const verseResults = verses.map((v, idx) => {
+    const verseResults = verseEntries.map((entry, idx) => {
+      const { verse: v, stanzaIndex, stanzaVerseIndex } = entry;
       const keys = metrics.getRhymeKeys(v.lastWord);
+      const activeRhymeMode = stanza.rhymeModes
+        ? stanza.rhymeModes[stanzaVerseIndex]
+        : rhymeMode;
       const activeKey =
-        rhymeMode === 'asonante'
+        activeRhymeMode === 'asonante'
           ? keys.assonant
-          : rhymeMode === 'consonante'
+          : activeRhymeMode === 'consonante'
             ? keys.consonant
             : '';
 
       let detectedLetter = '—';
       if (activeKey) {
-        if (!rhymeGroups.has(activeKey)) {
-          rhymeGroups.set(activeKey, nextLetterIdx++);
+        if (!rhymeGroupsByStanza.has(stanzaIndex)) {
+          rhymeGroupsByStanza.set(stanzaIndex, new Map());
         }
-        const letterIdx = rhymeGroups.get(activeKey);
+        const rhymeGroups = rhymeGroupsByStanza.get(stanzaIndex);
+        const rhymeKey = `${activeRhymeMode}:${activeKey}`;
+        if (!rhymeGroups.has(rhymeKey)) {
+          rhymeGroups.set(rhymeKey, rhymeGroups.size);
+        }
+        const letterIdx = rhymeGroups.get(rhymeKey);
         const baseChar = alphabet[letterIdx % alphabet.length];
         detectedLetter = v.syllables <= 8 ? baseChar.toLowerCase() : baseChar;
       }
 
       // Expected syllable count
       let expectedSyl = null;
+      const patternIndex = stanza.repeatable ? stanzaVerseIndex : idx;
       if (stanza.syllables) {
         if (stanza.repeating) {
-          expectedSyl = stanza.syllables[idx % stanza.syllables.length];
-        } else if (idx < stanza.syllables.length) {
-          expectedSyl = stanza.syllables[idx];
+          expectedSyl = stanza.syllables[patternIndex % stanza.syllables.length];
+        } else if (patternIndex < stanza.syllables.length) {
+          expectedSyl = stanza.syllables[patternIndex];
         }
       }
 
-      const syllableOk = expectedSyl === null ? null : v.syllables === expectedSyl;
+      const syllableOk = expectedSyl === null
+        ? null
+        : Math.abs(v.syllables - expectedSyl) <= syllableTolerance;
 
       // Expected scheme letter
       let expectedScheme = null;
       if (stanza.scheme) {
         if (stanza.repeating) {
-          expectedScheme = stanza.scheme[idx % stanza.scheme.length];
-        } else if (idx < stanza.scheme.length) {
-          expectedScheme = stanza.scheme[idx];
+          expectedScheme = stanza.scheme[patternIndex % stanza.scheme.length];
+        } else if (patternIndex < stanza.scheme.length) {
+          expectedScheme = stanza.scheme[patternIndex];
         }
       }
 
       return {
         verseIndex: idx,
+        stanzaIndex,
         expectedSyl,
         syllableOk,
         expectedScheme,
         detectedLetter,
         rhymeKeys: keys,
         activeKey,
+        rhymeMode: activeRhymeMode,
         rhymeOk: null // filled in second pass
       };
     });
 
     // Second pass: check rhyme against expected scheme groups
-    if (stanza.scheme && rhymeMode !== 'libre') {
-      const schemeExpectedKey = new Map(); // schemeLetter (lowercase) -> first activeKey
+    if (stanza.scheme && (stanza.rhymeModes || rhymeMode !== 'libre')) {
+      const schemeExpectedKeysByStanza = new Map();
       verseResults.forEach((vr) => {
-        if (!vr.expectedScheme || vr.expectedScheme === '-') {
+        if (
+          !vr.expectedScheme ||
+          vr.expectedScheme === '-' ||
+          vr.rhymeMode === 'suelto' ||
+          vr.rhymeMode === 'libre'
+        ) {
           vr.rhymeOk = null;
           return;
         }
@@ -325,11 +430,21 @@
           vr.rhymeOk = false;
           return;
         }
+        if (!schemeExpectedKeysByStanza.has(vr.stanzaIndex)) {
+          schemeExpectedKeysByStanza.set(vr.stanzaIndex, new Map());
+        }
+        const schemeExpectedKey = schemeExpectedKeysByStanza.get(vr.stanzaIndex);
         if (!schemeExpectedKey.has(groupKey)) {
-          schemeExpectedKey.set(groupKey, vr.activeKey);
+          schemeExpectedKey.set(groupKey, {
+            activeKey: vr.activeKey,
+            rhymeMode: vr.rhymeMode
+          });
           vr.rhymeOk = true;
         } else {
-          vr.rhymeOk = schemeExpectedKey.get(groupKey) === vr.activeKey;
+          const expected = schemeExpectedKey.get(groupKey);
+          vr.rhymeOk =
+            expected.rhymeMode === vr.rhymeMode &&
+            expected.activeKey === vr.activeKey;
         }
       });
     }
@@ -349,7 +464,12 @@
       const sylPassed = sylChecks.filter((r) => r.syllableOk).length;
       const rhymeChecks = verseResults.filter((r) => r.rhymeOk !== null);
       const rhymePassed = rhymeChecks.filter((r) => r.rhymeOk).length;
-      const countOk = !stanza.verseCount || totalVerses === stanza.verseCount;
+      const incompleteStanzas = stanza.repeatable && stanza.verseCount
+        ? stanzaGroups.filter((group) => group.length !== stanza.verseCount).length
+        : 0;
+      const countOk = !stanza.verseCount || (stanza.repeatable
+        ? incompleteStanzas === 0
+        : totalVerses === stanza.verseCount);
 
       if (
         countOk &&
@@ -357,11 +477,22 @@
         rhymePassed === rhymeChecks.length
       ) {
         statusType = 'ok';
-        statusText = `Cumple el canon de ${stanza.name.toLowerCase()}`;
+        const toleranceLabel = syllableTolerance > 0
+          ? ` (±${syllableTolerance} sílaba)`
+          : '';
+        statusText = `Cumple el canon de ${stanza.name.toLowerCase()}${toleranceLabel}`;
       } else {
         statusType = 'warn';
         const parts = [];
-        if (stanza.verseCount && totalVerses !== stanza.verseCount) {
+        if (incompleteStanzas > 0) {
+          parts.push(
+            `${incompleteStanzas} ${incompleteStanzas === 1 ? 'estrofa incompleta' : 'estrofas incompletas'}`
+          );
+        } else if (
+          !stanza.repeatable &&
+          stanza.verseCount &&
+          totalVerses !== stanza.verseCount
+        ) {
           parts.push(`${totalVerses}/${stanza.verseCount} versos`);
         }
         if (sylChecks.length > 0 && sylPassed < sylChecks.length) {

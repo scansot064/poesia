@@ -21,8 +21,15 @@
   const els = {
     workspace: document.getElementById('main-workspace'),
     modeTabs: document.querySelectorAll('.mode-tab'),
+    stanzaModeTabs: document.querySelectorAll('.stanza-mode-tab'),
+    commonStanzaPanel: document.getElementById('common-stanza-panel'),
+    customStanzaPanel: document.getElementById('custom-stanza-panel'),
     stanzaSelect: document.getElementById('stanza-select'),
+    flexibleSyllables: document.getElementById('flexible-syllables'),
     rhymeSelect: document.getElementById('rhyme-select'),
+    customVerseCount: document.getElementById('custom-verse-count'),
+    customVersePattern: document.getElementById('custom-verse-pattern'),
+    customStanzaSummary: document.getElementById('custom-stanza-summary'),
     authorPeriodSelect: document.getElementById('author-period-select'),
     authorSelect: document.getElementById('author-select'),
     authorWorkSelect: document.getElementById('author-work-select'),
@@ -76,8 +83,15 @@
   let authorWorksRequest = 0;
   let selectedWorkRequest = 0;
   let activeMode = 'historical';
+  let activeStanzaMode = 'common';
   let modeStates = { historical: null, creation: null };
   let rhymeSearchRequest = 0;
+  const DEFAULT_CUSTOM_STANZA = {
+    verseCount: 4,
+    syllables: [8, 8, 8, 8],
+    scheme: ['A', 'B', 'A', 'B'],
+    rhymeModes: ['consonante', 'consonante', 'consonante', 'consonante']
+  };
 
   async function loadAuthorCatalog() {
     try {
@@ -302,6 +316,254 @@
     };
   }
 
+  function getCustomStanzaConfig() {
+    const syllableInputs = [
+      ...els.customVersePattern.querySelectorAll('.custom-verse-syllables')
+    ];
+    const rhymeSelects = [
+      ...els.customVersePattern.querySelectorAll('.custom-verse-rhyme')
+    ];
+    const rhymeModeGroups = [
+      ...els.customVersePattern.querySelectorAll('.custom-rhyme-mode-group')
+    ];
+    const syllables = syllableInputs.map((input) => {
+      if (!input.value) return null;
+      const value = input.valueAsNumber;
+      return input.checkValidity() && Number.isInteger(value) ? value : null;
+    });
+
+    return {
+      verseCount: Number(els.customVerseCount.value),
+      syllables,
+      scheme: rhymeSelects.map((select) => select.value),
+      rhymeModes: rhymeModeGroups.map(
+        (group) => group.querySelector('input:checked')?.value || 'consonante'
+      ),
+      isValid: syllableInputs.every((input) => !input.value || input.checkValidity())
+    };
+  }
+
+  function getCurrentRhymeMode() {
+    if (activeStanzaMode !== 'custom') return els.rhymeSelect.value;
+
+    let mode;
+    const focusedRadio = document.activeElement;
+    if (
+      focusedRadio.matches
+      && focusedRadio.matches('.custom-verse-rhyme-mode:checked')
+    ) {
+      mode = focusedRadio.value;
+    } else {
+      const config = getCustomStanzaConfig();
+      const targetRawLine = getActiveLineIndex();
+      const lines = els.poemInput.value.split('\n');
+      let verseIndex = 0;
+      let stanzaVerseIndex = 0;
+      let patternIndex = -1;
+      for (let i = 0; i < lines.length; i++) {
+        if (!lines[i].trim()) {
+          stanzaVerseIndex = 0;
+        } else {
+          if (
+            (selectedVerseIdx !== null && verseIndex === selectedVerseIdx)
+            || (selectedVerseIdx === null && i === targetRawLine)
+          ) {
+            patternIndex = stanzaVerseIndex % config.verseCount;
+            break;
+          }
+          verseIndex++;
+          stanzaVerseIndex++;
+        }
+      }
+      mode = config.rhymeModes[patternIndex];
+    }
+
+    return mode === 'suelto' ? 'libre' : mode || 'consonante';
+  }
+
+  function renderCustomVerseRows(config) {
+    const verseCount = Number(config.verseCount) || DEFAULT_CUSTOM_STANZA.verseCount;
+    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    els.customVerseCount.value = String(verseCount);
+    els.customVersePattern.replaceChildren();
+
+    for (let index = 0; index < verseCount; index++) {
+      const row = document.createElement('div');
+      row.className = 'custom-verse-row';
+
+      const number = document.createElement('span');
+      number.className = 'custom-verse-number';
+      number.textContent = String(index + 1);
+      row.appendChild(number);
+
+      const syllableField = document.createElement('div');
+      syllableField.className = 'custom-verse-field';
+      const syllableLabel = document.createElement('label');
+      syllableLabel.className = 'custom-field-label';
+      syllableLabel.htmlFor = `custom-verse-syllables-${index}`;
+      syllableLabel.textContent = 'Sílabas';
+      const syllableInput = document.createElement('input');
+      syllableInput.id = `custom-verse-syllables-${index}`;
+      syllableInput.className = 'custom-verse-syllables';
+      syllableInput.type = 'number';
+      syllableInput.min = '1';
+      syllableInput.max = '30';
+      syllableInput.step = '1';
+      syllableInput.placeholder = 'Libre';
+      syllableInput.setAttribute('aria-label', `Sílabas del verso ${index + 1}`);
+      const syllableValue = config.syllables[index];
+      syllableInput.value =
+        Number.isInteger(syllableValue) && syllableValue >= 1 && syllableValue <= 30
+          ? String(syllableValue)
+          : '';
+      syllableField.append(syllableLabel, syllableInput);
+      row.appendChild(syllableField);
+
+      const rhymeField = document.createElement('div');
+      rhymeField.className = 'custom-verse-field';
+      const rhymeLabel = document.createElement('label');
+      rhymeLabel.className = 'custom-field-label';
+      rhymeLabel.htmlFor = `custom-verse-rhyme-${index}`;
+      rhymeLabel.textContent = 'Rima';
+      const rhymeSelect = document.createElement('select');
+      rhymeSelect.id = `custom-verse-rhyme-${index}`;
+      rhymeSelect.className = 'custom-verse-rhyme';
+      rhymeSelect.setAttribute('aria-label', `Grupo de rima del verso ${index + 1}`);
+      [
+        ['', 'Sin comprobar'],
+        ...Array.from(letters, (letter) => [letter, letter])
+      ].forEach(([value, label]) => {
+        const option = document.createElement('option');
+        option.value = value;
+        option.textContent = label;
+        rhymeSelect.appendChild(option);
+      });
+      rhymeSelect.value = config.scheme[index] || '';
+      const selectedRhymeMode = config.rhymeModes[index] || 'consonante';
+      rhymeSelect.disabled = selectedRhymeMode === 'suelto';
+      rhymeField.append(rhymeLabel, rhymeSelect);
+      row.appendChild(rhymeField);
+
+      const rhymeModeGroup = document.createElement('fieldset');
+      rhymeModeGroup.className = 'custom-rhyme-mode-group';
+      const rhymeModeLegend = document.createElement('legend');
+      rhymeModeLegend.className = 'custom-field-label';
+      rhymeModeLegend.textContent = `Tipo de rima del verso ${index + 1}`;
+      rhymeModeGroup.appendChild(rhymeModeLegend);
+      [
+        ['asonante', 'Asonante'],
+        ['consonante', 'Consonante'],
+        ['suelto', 'Suelto']
+      ].forEach(([value, label]) => {
+        const optionLabel = document.createElement('label');
+        optionLabel.className = 'custom-rhyme-mode-option';
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = `custom-verse-rhyme-mode-${index}`;
+        input.className = 'custom-verse-rhyme-mode';
+        input.value = value;
+        input.checked = value === selectedRhymeMode;
+        input.setAttribute('aria-label', `${label}, verso ${index + 1}`);
+        const optionText = document.createElement('span');
+        optionText.textContent = label;
+        optionLabel.append(input, optionText);
+        rhymeModeGroup.appendChild(optionLabel);
+      });
+      row.appendChild(rhymeModeGroup);
+
+      els.customVersePattern.appendChild(row);
+    }
+  }
+
+  function initializeCustomStanzaEditor() {
+    for (let count = 1; count <= 30; count++) {
+      const option = document.createElement('option');
+      option.value = String(count);
+      option.textContent = String(count);
+      els.customVerseCount.appendChild(option);
+    }
+    renderCustomVerseRows(DEFAULT_CUSTOM_STANZA);
+  }
+
+  function getCustomStanzaDefinition(config) {
+    const scheme = config.scheme.map((letter, index) =>
+      config.rhymeModes[index] === 'suelto' ? '-' : letter
+    );
+    const hasRhymePattern = scheme.some(Boolean);
+    const schemeLabel = hasRhymePattern
+      ? scheme.map((letter) => letter === '-' ? '—' : letter || '·').join('')
+      : 'Sin rima fijada';
+    return {
+      id: 'custom',
+      name: 'Estrofa personalizada',
+      schemeLabel,
+      defaultRhyme: els.rhymeSelect.value,
+      verseCount: config.verseCount,
+      syllables: config.syllables,
+      scheme: hasRhymePattern ? scheme : null,
+      rhymeModes: config.rhymeModes,
+      repeatable: true,
+      description: 'Patrón personalizado que se evalúa de forma independiente en cada estrofa.'
+    };
+  }
+
+  function updateCustomStanzaSummary(config = getCustomStanzaConfig()) {
+    if (!config.isValid) {
+      els.customStanzaSummary.textContent =
+        'Cada medida debe ser un número entero entre 1 y 30, o quedar vacía para no comprobarla.';
+      els.customStanzaSummary.classList.add('is-invalid');
+      return;
+    }
+
+    const measures = config.syllables.map((count) => count || 'libre').join('–');
+    const scheme = config.scheme
+      .map((letter, index) => {
+        if (config.rhymeModes[index] === 'suelto') return '—';
+        if (config.rhymeModes[index] === 'asonante') {
+          return letter ? letter.toLowerCase() : '·';
+        }
+        return letter || '·';
+      })
+      .join('');
+    const rhymeModes = new Set(config.rhymeModes);
+    const hasRhymeGroup = config.scheme.some(Boolean);
+    let rhyme = ' · Sin rima fijada';
+    if (rhymeModes.size > 1) {
+      rhyme = ` · Rima ${scheme} · tipo por verso`;
+    } else if (hasRhymeGroup && rhymeModes.has('asonante')) {
+      rhyme = ` · Rima ${scheme} · asonante`;
+    } else if (hasRhymeGroup && rhymeModes.has('consonante')) {
+      rhyme = ` · Rima ${scheme} · consonante`;
+    } else if (hasRhymeGroup || rhymeModes.has('suelto')) {
+      rhyme = ` · Rima ${scheme} · suelto`;
+    }
+    els.customStanzaSummary.textContent =
+      `${config.verseCount} versos por estrofa · Sílabas ${measures}${rhyme}`;
+    els.customStanzaSummary.classList.remove('is-invalid');
+  }
+
+  function setStanzaMode(mode, shouldRender = true) {
+    activeStanzaMode = mode === 'custom' ? 'custom' : 'common';
+    const customSelected = activeStanzaMode === 'custom';
+    els.stanzaModeTabs.forEach((tab) => {
+      const selected = tab.dataset.stanzaMode === activeStanzaMode;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    els.commonStanzaPanel.hidden = customSelected;
+    els.customStanzaPanel.hidden = !customSelected;
+    els.btnSample.disabled = customSelected;
+    els.btnSample.title = customSelected
+      ? 'Los ejemplos están disponibles para las formas comunes.'
+      : 'Cargar un ejemplo de la estrofa seleccionada';
+    if (customSelected) {
+      updateCustomStanzaSummary();
+    } else {
+      updateGuide();
+    }
+    if (shouldRender) render();
+  }
+
   function getPoemPageRanges(text) {
     const stanzas = [];
     let stanza = [];
@@ -445,7 +707,10 @@
         ? historicalState.pageIndex
         : 0,
       stanza: els.stanzaSelect.value,
+      stanzaMode: activeStanzaMode,
+      customStanza: getCustomStanzaConfig(),
       rhyme: els.rhymeSelect.value,
+      flexibleSyllables: els.flexibleSyllables.checked,
       options: getOptions(),
       selectedVerseIdx,
       lastAutoTargetWord,
@@ -468,6 +733,9 @@
     }
     els.stanzaSelect.value = state.stanza;
     els.rhymeSelect.value = state.rhyme;
+    els.flexibleSyllables.checked = Boolean(state.flexibleSyllables);
+    renderCustomVerseRows(state.customStanza || DEFAULT_CUSTOM_STANZA);
+    setStanzaMode(state.stanzaMode || 'common', false);
     els.optSinalefa.checked = state.options.sinalefa;
     els.optHiato.checked = state.options.hiato;
     els.optDieresis.checked = state.options.dieresis;
@@ -622,28 +890,28 @@
       }
     }
 
-    const stanza = evaluation.stanza;
-    // If stanza has a scheme and active line is >= 1, see which earlier verse shares its scheme letter
-    if (stanza.scheme && activeVerseIdx >= 0) {
+    // Match the current pattern letter only against earlier verses in the same stanza.
+    if (activeVerseIdx >= 0) {
       const targetIdx =
         analyzedLines[activeRawLine] && analyzedLines[activeRawLine].isBlank
           ? verses.length
           : activeVerseIdx;
-
-      const schemeLetter = stanza.repeating
-        ? stanza.scheme[targetIdx % stanza.scheme.length]
-        : stanza.scheme[targetIdx];
+      const targetResult = evaluation.verseResults[targetIdx];
+      const schemeLetter = targetResult && targetResult.expectedScheme;
 
       if (schemeLetter && schemeLetter !== '-') {
         const normLetter = schemeLetter.toLowerCase();
         for (let i = 0; i < targetIdx && i < verses.length; i++) {
-          const prevLetter = stanza.repeating
-            ? stanza.scheme[i % stanza.scheme.length]
-            : stanza.scheme[i];
-          if (prevLetter && prevLetter.toLowerCase() === normLetter && verses[i].lastWord) {
+          const previousResult = evaluation.verseResults[i];
+          if (
+            previousResult.stanzaIndex === targetResult.stanzaIndex &&
+            previousResult.expectedScheme &&
+            previousResult.expectedScheme.toLowerCase() === normLetter &&
+            verses[i].lastWord
+          ) {
             return {
               word: verses[i].lastWord,
-              reason: `Esquema ${stanza.schemeLabel}: este verso rima con el verso ${i + 1} («${verses[i].lastWord}»).`
+              reason: `Esquema ${evaluation.stanza.schemeLabel}: este verso rima con el verso ${i + 1} («${verses[i].lastWord}»).`
             };
           }
         }
@@ -664,10 +932,28 @@
     const opts = getOptions();
     const lines = els.poemInput.value.split('\n');
     const analyzedLines = lines.map((l) => Metrics.analyzeVerse(l, opts));
-    const stanzaId = els.stanzaSelect.value;
-    const rhymeMode = els.rhymeSelect.value;
+    const customConfig = activeStanzaMode === 'custom'
+      ? getCustomStanzaConfig()
+      : null;
+    const customStanza = customConfig
+      ? getCustomStanzaDefinition(customConfig)
+      : null;
+    const stanzaId = customStanza ? 'custom' : els.stanzaSelect.value;
+    const rhymeMode = getCurrentRhymeMode();
+    const syllableTolerance =
+      activeStanzaMode === 'common' && els.flexibleSyllables.checked ? 1 : 0;
 
-    const evaluation = Stanzas.evaluatePoem(analyzedLines, stanzaId, rhymeMode);
+    const evaluation = Stanzas.evaluatePoem(
+      analyzedLines,
+      stanzaId,
+      rhymeMode,
+      customStanza,
+      syllableTolerance
+    );
+    if (customConfig && !customConfig.isValid && evaluation.totalVerses > 0) {
+      evaluation.statusType = 'warn';
+      evaluation.statusText = 'Corrige las medidas personalizadas fuera del rango 1–30.';
+    }
 
     // Update canon status badge
     els.canonStatus.className = `canon-badge canon-${evaluation.statusType}`;
@@ -746,8 +1032,7 @@
 
     // Update target rhyme word & Goodrae link
     const target = determineTargetRhymeWord(analyzedLines, evaluation);
-    els.rhymeModeLabel.textContent =
-      rhymeMode === 'asonante' ? 'asonante' : 'consonante';
+    els.rhymeModeLabel.textContent = rhymeMode;
 
     if (target.word && target.word !== lastAutoTargetWord) {
       lastAutoTargetWord = target.word;
@@ -764,7 +1049,7 @@
 
   function updateGoodraeLink() {
     const word = els.rhymeWordInput.value.trim();
-    const mode = els.rhymeSelect.value;
+    const mode = getCurrentRhymeMode();
     els.goodraeLink.href = Rhyme.buildGoodraeUrl(word, mode);
   }
 
@@ -779,7 +1064,7 @@
     if (immediate) clearTimeout(rhymeDebounceTimer);
     const requestId = ++rhymeSearchRequest;
     const word = els.rhymeWordInput.value.trim();
-    const rhymeMode = els.rhymeSelect.value;
+    const rhymeMode = getCurrentRhymeMode();
     const topic = els.topicInput.value.trim();
 
     updateGoodraeLink();
@@ -851,10 +1136,101 @@
   }
 
   // Event listeners
+  els.stanzaModeTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => setStanzaMode(tab.dataset.stanzaMode));
+    tab.addEventListener('keydown', (event) => {
+      let nextIndex = index;
+      if (event.key === 'ArrowRight') nextIndex = (index + 1) % els.stanzaModeTabs.length;
+      else if (event.key === 'ArrowLeft') {
+        nextIndex = (index - 1 + els.stanzaModeTabs.length) % els.stanzaModeTabs.length;
+      } else if (event.key === 'Home') nextIndex = 0;
+      else if (event.key === 'End') nextIndex = els.stanzaModeTabs.length - 1;
+      else return;
+
+      event.preventDefault();
+      const nextTab = els.stanzaModeTabs[nextIndex];
+      setStanzaMode(nextTab.dataset.stanzaMode);
+      nextTab.focus();
+    });
+  });
+
+  els.customVerseCount.addEventListener('change', () => {
+    const previous = getCustomStanzaConfig();
+    const verseCount = Number(els.customVerseCount.value);
+    const config = {
+      verseCount,
+      syllables: Array.from({ length: verseCount }, (_, index) =>
+        index < previous.syllables.length ? previous.syllables[index] : 8
+      ),
+      scheme: Array.from({ length: verseCount }, (_, index) =>
+        index < previous.scheme.length
+          ? previous.scheme[index]
+          : index % 2 === 0 ? 'A' : 'B'
+      ),
+      rhymeModes: Array.from({ length: verseCount }, (_, index) =>
+        index < previous.rhymeModes.length
+          ? previous.rhymeModes[index]
+          : 'consonante'
+      )
+    };
+    renderCustomVerseRows(config);
+    updateCustomStanzaSummary();
+    render();
+  });
+
+  els.customVersePattern.addEventListener('input', (event) => {
+    if (event.target.matches('.custom-verse-syllables')) {
+      updateCustomStanzaSummary();
+      render();
+    }
+  });
+  els.customVersePattern.addEventListener('change', (event) => {
+    if (event.target.matches('.custom-verse-rhyme')) {
+      updateCustomStanzaSummary();
+      render();
+    } else if (event.target.matches('.custom-verse-rhyme-mode')) {
+      const row = event.target.closest('.custom-verse-row');
+      row.querySelector('.custom-verse-rhyme').disabled =
+        event.target.value === 'suelto';
+      updateCustomStanzaSummary();
+      render();
+      triggerRhymeSearch(true);
+    }
+  });
+
   els.stanzaSelect.addEventListener('change', () => {
     const stanza = Stanzas.STANZAS[els.stanzaSelect.value];
     if (stanza && stanza.defaultRhyme) {
       els.rhymeSelect.value = stanza.defaultRhyme;
+    }
+    const poemText = activeMode === 'historical'
+      ? modeStates.historical.fullPoemText
+      : els.poemInput.value;
+    const stanzas = Object.values(Stanzas.STANZAS);
+    const isExample = stanzas.some((item) => item.sample && item.sample === poemText);
+    if (stanza?.sample && (!poemText.trim() || isExample)) {
+      const currentTitle = els.poemTitle.value;
+      const isExampleTitle = stanzas.some(
+        (item) => item.sampleTitle && item.sampleTitle === currentTitle
+      );
+      els.poemTitle.value =
+        !currentTitle.trim() || isExampleTitle
+          ? stanza.sampleTitle || ''
+          : currentTitle;
+      if (activeMode === 'historical') {
+        const historicalState = modeStates.historical;
+        historicalState.poemTitle = els.poemTitle.value;
+        historicalState.fullPoemText = stanza.sample;
+        historicalState.pageIndex = 0;
+        historicalState.rhymeWord = '';
+        historicalState.selectedVerseIdx = null;
+        historicalState.lastAutoTargetWord = '';
+        els.rhymeWordInput.value = '';
+        updateHistoricalPageControls();
+      } else {
+        els.poemInput.value = stanza.sample;
+      }
+      lastAutoTargetWord = '';
     }
     selectedVerseIdx = null;
     updateGuide();
@@ -866,6 +1242,8 @@
     render();
     triggerRhymeSearch(true);
   });
+
+  els.flexibleSyllables.addEventListener('change', render);
 
   [
     els.optSinalefa,
@@ -990,6 +1368,7 @@
   });
 
   // Keep the example in creation and start historical analysis with a clear prompt.
+  initializeCustomStanzaEditor();
   updateGuide();
   const initialStanza = Stanzas.STANZAS[els.stanzaSelect.value];
   if (initialStanza && !els.poemInput.value) {

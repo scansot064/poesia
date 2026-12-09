@@ -469,22 +469,34 @@
     const syls = analysis.syllables;
     const sIdx = Math.min(analysis.stressedIndex, syls.length - 1);
 
-    // Reconstruct from stressed syllable to end
+    // Reconstruct from the stressed vowel (not a preceding glide) to the end.
     const fromStressed = syls.slice(sIdx).join('');
-    // Find first vowel in the stressed syllable
-    let firstVowelPos = 0;
-    for (let i = 0; i < fromStressed.length; i++) {
-      if (ALL_VOWELS.has(fromStressed[i]) || fromStressed[i] === 'y') {
+    const stressedSyl = syls[sIdx] || '';
+    let firstVowelPos = -1;
+    for (let i = 0; i < stressedSyl.length; i++) {
+      if (ACCENTED_VOWELS.has(stressedSyl[i])) {
         firstVowelPos = i;
         break;
       }
     }
+    if (firstVowelPos === -1) {
+      for (let i = 0; i < stressedSyl.length; i++) {
+        if ('aeo'.includes(stripDiacritics(stressedSyl[i]))) {
+          firstVowelPos = i;
+          break;
+        }
+      }
+    }
+    if (firstVowelPos === -1) {
+      firstVowelPos = Array.from(stressedSyl).findIndex(
+        (ch) => ALL_VOWELS.has(ch) || ch === 'y'
+      );
+    }
 
-    const consonantRaw = fromStressed.slice(firstVowelPos);
+    const consonantRaw = fromStressed.slice(Math.max(0, firstVowelPos));
     const consonant = stripDiacritics(consonantRaw);
 
     // Assonant: vowels from stressed vowel to end (simplifying diphthongs to main vowel)
-    const stressedSyl = syls[sIdx] || '';
     const postSyls = syls.slice(sIdx + 1);
 
     function mainVowelOfSyllable(syl) {
