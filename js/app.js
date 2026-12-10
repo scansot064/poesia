@@ -73,7 +73,11 @@
     btnClear: document.getElementById('btn-clear'),
     btnCopy: document.getElementById('btn-copy'),
     copyLabel: document.getElementById('copy-label'),
-    btnTheme: document.getElementById('btn-theme')
+    btnTheme: document.getElementById('btn-theme'),
+    btnToggleControls: document.getElementById('btn-toggle-controls'),
+    controlsExtra: document.getElementById('controls-extra'),
+    analysisPane: document.getElementById('analysis-pane'),
+    rightPaneTabs: document.querySelectorAll('.right-pane-tab')
   };
 
   let selectedVerseIdx = null;
@@ -82,7 +86,7 @@
   let authorCatalog = [];
   let authorWorksRequest = 0;
   let selectedWorkRequest = 0;
-  let activeMode = 'historical';
+  let activeMode = 'creation';
   let activeStanzaMode = 'common';
   let modeStates = { historical: null, creation: null };
   let rhymeSearchRequest = 0;
@@ -966,8 +970,8 @@
     if (evaluation.totalVerses === 0) {
       els.scansionList.innerHTML =
         activeMode === 'historical'
-          ? '<p class="empty-state">Selecciona una época y un autor, carga una obra de Wikisource o pega aquí un poema para analizarlo.</p>'
-          : '<p class="empty-state">Empieza a escribir arriba para ver el conteo silábico, la rima y los fenómenos subrayados verso a verso.</p>';
+          ? '<p class="empty-state">Elige periodo, autor y obra en la barra superior.</p>'
+          : '<p class="empty-state">Escribe tus versos para ver sílabas y rima.</p>';
     } else {
       let verseCounter = 0;
       const rowsHtml = analyzedLines
@@ -1073,7 +1077,7 @@
       els.rhymeEndingPill.textContent = '—';
       els.rhymeStatus.textContent = '';
       els.rhymeResults.innerHTML =
-        '<p class="empty-state">Las sugerencias de palabras aparecerán aquí. Haz clic en una para insertarla en tu verso.</p>';
+        '<p class="empty-state">Sin sugerencias aún. Elige una palabra o verso.</p>';
       return;
     }
 
@@ -1343,28 +1347,43 @@
 
     els.copyLabel.textContent = '¡Copiado!';
     setTimeout(() => {
-      els.copyLabel.textContent = 'Copiar poema';
+      els.copyLabel.textContent = 'Copiar';
     }, 1800);
   });
 
+  if (els.btnToggleControls && els.controlsExtra) {
+    els.btnToggleControls.addEventListener('click', () => {
+      const isOpen = !els.controlsExtra.hidden;
+      els.controlsExtra.hidden = isOpen;
+      els.btnToggleControls.setAttribute('aria-expanded', String(!isOpen));
+    });
+  }
+
+  if (els.analysisPane && els.rightPaneTabs.length) {
+    els.rightPaneTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const targetTab = tab.dataset.rightTab;
+        els.analysisPane.setAttribute('data-right-tab', targetTab);
+        els.rightPaneTabs.forEach((btn) => {
+          btn.setAttribute('aria-selected', String(btn === tab));
+        });
+      });
+    });
+  }
+
   // Theme toggle
   const savedTheme = localStorage.getItem('poetica-theme');
-  if (savedTheme === 'dark') {
+  if (savedTheme === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+  } else {
     document.documentElement.setAttribute('data-theme', 'dark');
-    els.btnTheme.textContent = '☀️';
   }
 
   els.btnTheme.addEventListener('click', () => {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    if (isDark) {
-      document.documentElement.removeAttribute('data-theme');
-      localStorage.setItem('poetica-theme', 'light');
-      els.btnTheme.textContent = '🌙';
-    } else {
-      document.documentElement.setAttribute('data-theme', 'dark');
-      localStorage.setItem('poetica-theme', 'dark');
-      els.btnTheme.textContent = '☀️';
-    }
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', nextTheme);
+    localStorage.setItem('poetica-theme', nextTheme);
   });
 
   // Keep the example in creation and start historical analysis with a clear prompt.
@@ -1386,6 +1405,6 @@
     lastAutoTargetWord: '',
     rhymeWord: ''
   };
-  restoreModeState(modeStates.historical);
+  restoreModeState(modeStates.creation);
   loadAuthorCatalog();
 })();

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Taller de Poesía Española — Métrica, Rima y Creación</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <!-- Hoja de estilos principal -->
   <link rel="stylesheet" href="css/styles.css" />
 </head>
@@ -14,64 +14,80 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">✒</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19l7-7 3 3-7 7-3-3z" />
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+            <path d="M2 2l7.586 7.586" />
+            <circle cx="11" cy="11" r="2" />
+          </svg>
+        </span>
         <div>
           <h1>Taller de Poesía</h1>
-          <p class="subtitle">Editor métrico interactivo en español</p>
+          <p class="subtitle">Métrica y rima</p>
         </div>
       </div>
 
+      <nav class="mode-tabs" role="tablist" aria-label="Modo de trabajo">
+        <button
+          id="creation-tab"
+          class="mode-tab"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="main-workspace"
+          tabindex="0"
+          data-mode="creation"
+        >
+          Escribir
+        </button>
+        <button
+          id="historical-tab"
+          class="mode-tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="main-workspace"
+          tabindex="-1"
+          data-mode="historical"
+        >
+          Clásicos
+        </button>
+      </nav>
+
       <div class="header-actions">
-        <button id="btn-sample" class="btn btn-ghost" type="button" title="Cargar un ejemplo de la estrofa seleccionada">
-          Ejemplo
-        </button>
-        <button id="btn-clear" class="btn btn-ghost" type="button" title="Limpiar el editor">
-          Limpiar
-        </button>
         <button id="btn-copy" class="btn btn-primary" type="button">
-          <span class="btn-icon" aria-hidden="true">📋</span>
-          <span id="copy-label">Copiar poema</span>
+          <span class="btn-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+            </svg>
+          </span>
+          <span id="copy-label">Copiar</span>
         </button>
         <button id="btn-theme" class="btn btn-icon-only" type="button" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">
-          🌙
+          <svg class="theme-icon theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="M4.93 4.93l1.41 1.41" />
+            <path d="M17.66 17.66l1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="M6.34 17.66l-1.41 1.41" />
+            <path d="M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="theme-icon theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <nav class="mode-tabs" role="tablist" aria-label="Modo de trabajo">
-    <button
-      id="historical-tab"
-      class="mode-tab"
-      type="button"
-      role="tab"
-      aria-selected="true"
-      aria-controls="main-workspace"
-      tabindex="0"
-      data-mode="historical"
-    >
-      Modo análisis histórico
-    </button>
-    <button
-      id="creation-tab"
-      class="mode-tab"
-      type="button"
-      role="tab"
-      aria-selected="false"
-      aria-controls="main-workspace"
-      tabindex="-1"
-      data-mode="creation"
-    >
-      Modo creación
-    </button>
-  </nav>
-
-  <main id="main-workspace" class="app-layout" data-mode="historical" role="tabpanel" aria-labelledby="historical-tab" tabindex="0">
+  <main id="main-workspace" class="app-layout" data-mode="creation" role="tabpanel" aria-labelledby="creation-tab" tabindex="0">
     <!-- Catálogo de autores y épocas -->
     <section class="card authors-card" aria-label="Autores y épocas">
-      <div class="card-header-row">
-        <h2>Autores y épocas</h2>
-      </div>
       <div class="control-group">
         <label for="author-period-select">Periodo</label>
         <select id="author-period-select">
@@ -91,31 +107,29 @@
         </select>
       </div>
       <div id="author-section-group" class="control-group author-select-group" hidden>
-        <label id="author-section-label" for="author-section-select">Poema o sección</label>
+        <label id="author-section-label" for="author-section-select">Sección</label>
         <select id="author-section-select">
           <option value="">Selecciona un poema o sección</option>
         </select>
       </div>
-      <p id="author-catalog-status" class="author-catalog-status" aria-live="polite">
-        Cargando catálogo de autores…
-      </p>
-      <p id="author-details" class="guide-description">
-        Selecciona un periodo o autor para consultar el catálogo.
-      </p>
-      <p id="author-works-status" class="author-catalog-status" aria-live="polite">
-        Las obras se consultan directamente en Wikisource.
-      </p>
-      <p id="work-source" class="author-catalog-status" hidden>
-        Fuente:
-        <a id="work-source-link" href="" target="_blank" rel="noopener noreferrer">
-          Wikisource
-        </a>
-      </p>
+      <div class="authors-meta">
+        <p id="author-catalog-status" class="author-catalog-status" aria-live="polite">
+          Cargando catálogo…
+        </p>
+        <p id="author-details" class="guide-description"></p>
+        <p id="author-works-status" class="author-catalog-status" aria-live="polite"></p>
+        <p id="work-source" class="author-catalog-status" hidden>
+          Fuente:
+          <a id="work-source-link" href="" target="_blank" rel="noopener noreferrer">
+            Wikisource
+          </a>
+        </p>
+      </div>
     </section>
 
     <!-- Configuración métrica y guía de la forma -->
     <section class="card controls-card" aria-label="Configuración métrica">
-      <div class="stanza-mode-header">
+      <div class="controls-toolbar">
         <div class="stanza-mode-tabs" role="tablist" aria-label="Tipo de estrofa">
           <button
             id="common-stanza-tab"
@@ -127,7 +141,7 @@
             tabindex="0"
             data-stanza-mode="common"
           >
-            Tipos de estrofa comunes
+            Estrofas
           </button>
           <button
             id="custom-stanza-tab"
@@ -139,70 +153,71 @@
             tabindex="-1"
             data-stanza-mode="custom"
           >
-            Personalizar estrofa
+            Personalizar
           </button>
         </div>
 
-      </div>
+        <section
+          id="common-stanza-panel"
+          class="stanza-mode-panel"
+          role="tabpanel"
+          aria-labelledby="common-stanza-tab"
+          tabindex="0"
+        >
+          <div class="controls-grid controls-grid-common">
+            <div class="control-group">
+              <label for="stanza-select">Estrofa</label>
+              <select id="stanza-select">
+                <option value="libre">Verso libre (sin canon fijo)</option>
+                <option value="cuarteto" selected>Cuarteto (11 síl. · ABBA)</option>
+                <option value="serventesio">Serventesio (11 síl. · ABAB)</option>
+                <option value="redondilla">Redondilla (8 síl. · abba)</option>
+                <option value="cuarteta">Cuarteta (8 síl. · abab)</option>
+                <option value="copla">Copla (8 síl. · -a-a asonante)</option>
+                <option value="seguidilla">Seguidilla (7-5-7-5 · -a-a asonante)</option>
+                <option value="seguidilla_compuesta">Seguidilla compuesta (7 versos · -a-a-b-b)</option>
+                <option value="pareado">Pareado (2 versos · AA)</option>
+                <option value="terceto">Terceto (11 síl. · ABA)</option>
+                <option value="lira">Lira (7-11-7-7-11 · aBabB)</option>
+                <option value="quintilla">Quintilla (8 síl. · ababa)</option>
+                <option value="sexteto">Sexteto (11 síl. · ABABCC)</option>
+                <option value="octava_real">Octava real (11 síl. · ABABABCC)</option>
+                <option value="decima">Décima espinela (8 síl. · abbaaccddc)</option>
+                <option value="soneto">Soneto clásico (11 síl. · ABBA ABBA CDC DCD)</option>
+                <option value="romance">Romance (8 síl. · -a-a... asonante)</option>
+                <option value="haiku">Haiku (5-7-5 · sin rima)</option>
+              </select>
+            </div>
 
-      <section
-        id="common-stanza-panel"
-        class="stanza-mode-panel"
-        role="tabpanel"
-        aria-labelledby="common-stanza-tab"
-        tabindex="0"
-      >
-        <div class="controls-grid controls-grid-common">
-          <div class="control-group">
-            <label for="stanza-select">Estrofa o forma</label>
-            <select id="stanza-select">
-              <option value="libre">Verso libre (sin canon fijo)</option>
-              <option value="cuarteto" selected>Cuarteto (11 síl. · ABBA)</option>
-              <option value="serventesio">Serventesio (11 síl. · ABAB)</option>
-              <option value="redondilla">Redondilla (8 síl. · abba)</option>
-              <option value="cuarteta">Cuarteta (8 síl. · abab)</option>
-              <option value="copla">Copla (8 síl. · -a-a asonante)</option>
-              <option value="seguidilla">Seguidilla (7-5-7-5 · -a-a asonante)</option>
-              <option value="seguidilla_compuesta">Seguidilla compuesta (7 versos · -a-a-b-b)</option>
-              <option value="pareado">Pareado (2 versos · AA)</option>
-              <option value="terceto">Terceto (11 síl. · ABA)</option>
-              <option value="lira">Lira (7-11-7-7-11 · aBabB)</option>
-              <option value="quintilla">Quintilla (8 síl. · ababa)</option>
-              <option value="sexteto">Sexteto (11 síl. · ABABCC)</option>
-              <option value="octava_real">Octava real (11 síl. · ABABABCC)</option>
-              <option value="decima">Décima espinela (8 síl. · abbaaccddc)</option>
-              <option value="soneto">Soneto clásico (11 síl. · ABBA ABBA CDC DCD)</option>
-              <option value="romance">Romance (8 síl. · -a-a... asonante)</option>
-              <option value="haiku">Haiku (5-7-5 · sin rima)</option>
-            </select>
+            <div class="control-group">
+              <label for="rhyme-select">Rima</label>
+              <select id="rhyme-select">
+                <option value="consonante">Consonante</option>
+                <option value="asonante">Asonante</option>
+                <option value="libre">Libre / Sin exigir rima</option>
+              </select>
+            </div>
+
             <label class="toggle-chip flexible-syllables-toggle" for="flexible-syllables">
               <input type="checkbox" id="flexible-syllables" aria-describedby="flexible-syllables-help" />
-              <span>¡Flexibiliza!</span>
+              <span>±1 sílaba</span>
               <span id="flexible-syllables-help" class="hover-balloon" role="tooltip">
                 Da como válida la forma con ±1 sílaba.
               </span>
             </label>
           </div>
+        </section>
 
-          <div class="control-group">
-            <label for="rhyme-select">Tipo de rima</label>
-            <select id="rhyme-select">
-              <option value="consonante">Consonante</option>
-              <option value="asonante">Asonante</option>
-              <option value="libre">Libre / Sin exigir rima</option>
-            </select>
-          </div>
-
-          <div class="guide-card" aria-live="polite">
-            <div class="card-header-row">
-              <h2 id="guide-title">Cuarteto</h2>
-              <span id="guide-scheme" class="scheme-pill">ABBA</span>
-            </div>
-            <p id="guide-description" class="guide-description"></p>
-            <div id="guide-specs" class="guide-specs"></div>
-          </div>
-        </div>
-      </section>
+        <button
+          id="btn-toggle-controls"
+          class="btn btn-ghost controls-drawer-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="controls-extra"
+        >
+          Licencias y guía
+        </button>
+      </div>
 
       <section
         id="custom-stanza-panel"
@@ -214,12 +229,11 @@
       >
         <div class="custom-stanza-config">
           <div class="control-group">
-            <label for="custom-verse-count">Versos por estrofa</label>
+            <label for="custom-verse-count">Versos</label>
             <select id="custom-verse-count"></select>
           </div>
           <p class="custom-stanza-hint">
-            Repite el patrón en cada estrofa. Usa la misma letra para agrupar versos
-            que riman; el tipo de rima se elige para cada verso.
+            Patrón repetido por estrofa.
           </p>
         </div>
         <div class="custom-verse-heading" aria-hidden="true">
@@ -232,15 +246,25 @@
         <p id="custom-stanza-summary" class="custom-stanza-summary" aria-live="polite"></p>
       </section>
 
-      <!-- Licencias métricas -->
-      <div class="licenses-bar" role="group" aria-label="Licencias métricas">
-        <span class="licenses-title">Licencias y fenómenos:</span>
+      <div id="controls-extra" class="controls-extra" hidden>
+        <div class="guide-card" aria-live="polite">
+          <div class="card-header-row">
+            <h2 id="guide-title">Cuarteto</h2>
+            <span id="guide-scheme" class="scheme-pill">ABBA</span>
+          </div>
+          <p id="guide-description" class="guide-description"></p>
+          <div id="guide-specs" class="guide-specs"></div>
+        </div>
+
+        <!-- Licencias métricas -->
+        <div class="licenses-bar" role="group" aria-label="Licencias métricas">
+          <span class="licenses-title">Licencias:</span>
         <label class="toggle-chip chip-sinalefa">
           <input type="checkbox" id="opt-sinalefa" checked />
           <span class="chip-swatch"></span>
           <span>Sinalefa</span>
           <span class="hover-balloon" role="tooltip">
-            <strong>Sinalefa (subrayado azul)</strong>
+            <strong>Sinalefa (subrayado continuo)</strong>
             <span>Al activarla, une la vocal final de una palabra con la inicial (o <em>h</em> + vocal) de la siguiente en <strong>una sola sílaba</strong>.</span>
             <em>Ej.: «d<u>e o</u>ro» = 2 sílabas (sin sinalefa = 3).</em>
           </span>
@@ -250,7 +274,7 @@
           <span class="chip-swatch"></span>
           <span>Hiato</span>
           <span class="hover-balloon" role="tooltip">
-            <strong>Hiato (subrayado ámbar discontinuo)</strong>
+            <strong>Hiato (subrayado discontinuo)</strong>
             <span>Marca dos vocales juntas que se pronuncian en <strong>sílabas distintas</strong> (vocales fuertes o <em>í/ú</em> tónicas, o entre palabras si desactivas la sinalefa).</span>
             <em>Ej.: «p<u>o-e</u>-ta», «d<u>í-a</u>». Desactivarlo oculta su subrayado.</em>
           </span>
@@ -260,7 +284,7 @@
           <span class="chip-swatch"></span>
           <span>Diéresis</span>
           <span class="hover-balloon" role="tooltip">
-            <strong>Diéresis (subrayado morado punteado)</strong>
+            <strong>Diéresis (subrayado punteado)</strong>
             <span>Al activarla, la crema poética (<em>ï, ü</em>) rompe un diptongo y <strong>suma 1 sílaba</strong> al verso.</span>
             <em>Ej.: «r<u>ü-i</u>-do» = 3 sílabas (sin diéresis: «rui-do» = 2).</em>
           </span>
@@ -270,7 +294,7 @@
           <span class="chip-swatch"></span>
           <span>Sinéresis</span>
           <span class="hover-balloon" role="tooltip">
-            <strong>Sinéresis (doble subrayado rosa)</strong>
+            <strong>Sinéresis (doble subrayado)</strong>
             <span>Licencia inversa al hiato: al activarla, une dos vocales fuertes dentro de una misma palabra en <strong>una sola sílaba</strong> (resta 1 sílaba).</span>
             <em>Ej.: «p<u>oe</u>-ta» = 2 sílabas (normalmente «po-e-ta» = 3).</em>
           </span>
@@ -284,6 +308,7 @@
             <em>Desactívala si quieres ver solo las sílabas fonéticas sin ajuste.</em>
           </span>
         </label>
+        </div>
       </div>
     </section>
 
@@ -294,7 +319,7 @@
             id="poem-title"
             class="poem-title-input"
             type="text"
-            placeholder="Título del poema (opcional)…"
+            placeholder="Título (opcional)…"
             aria-label="Título del poema"
           />
           <div id="canon-status" class="canon-badge canon-neutral" aria-live="polite">
@@ -309,7 +334,7 @@
             rows="10"
             spellcheck="true"
             lang="es"
-            placeholder="Escribe tus versos aquí, uno por línea…&#10;Por ejemplo:&#10;En el silencio solo se escuchaba&#10;un susurro de abejas que sonaba"
+            placeholder="Escribe tus versos aquí, uno por línea…"
             aria-label="Texto del poema"
           ></textarea>
           <nav id="poem-pagination" class="poem-pagination" aria-label="Paginación del poema" hidden>
@@ -324,104 +349,116 @@
         </div>
 
         <div class="editor-footer">
-          <span class="hint-text">
-            Consejo: haz clic en un verso del análisis para buscar rimas en el modo creación. Las indicaciones métricas son una guía.
-          </span>
+          <div class="editor-actions">
+            <button id="btn-sample" class="btn btn-subtle" type="button" title="Cargar un ejemplo de la estrofa seleccionada">
+              Cargar ejemplo
+            </button>
+            <button id="btn-clear" class="btn btn-subtle" type="button" title="Vaciar el editor">
+              Vaciar
+            </button>
+          </div>
           <span id="verse-summary" class="verse-summary">0 versos</span>
         </div>
     </section>
 
-    <!-- Escansión visual línea a línea -->
-    <section class="card scansion-card" aria-label="Análisis métrico">
-        <div class="card-header-row">
-          <h2>Análisis métrico y escansión</h2>
-          <div class="legend-inline">
-            <span class="leg leg-sinalefa">Sinalefa</span>
-            <span class="leg leg-hiato">Hiato</span>
-            <span class="leg leg-dieresis">Diéresis</span>
-            <span class="leg leg-sineresis">Sinéresis</span>
-          </div>
-        </div>
-        <div id="scansion-list" class="scansion-list">
-          <p class="empty-state">Empieza a escribir arriba para ver el conteo silábico, la rima y los fenómenos subrayados verso a verso.</p>
-        </div>
-    </section>
+    <div id="analysis-pane" class="analysis-pane" data-right-tab="scansion">
+      <div class="right-pane-tabs" role="tablist" aria-label="Herramientas">
+        <button id="right-tab-scansion" class="right-pane-tab" type="button" role="tab" aria-selected="true" data-right-tab="scansion">Escansión</button>
+        <button id="right-tab-rhyme" class="right-pane-tab" type="button" role="tab" aria-selected="false" data-right-tab="rhyme">Rimas</button>
+      </div>
 
-    <!-- Asistente de rimas + Goodrae -->
-    <section class="card rhyme-card" aria-label="Diccionario de rimas">
-        <div class="card-header-row">
-          <h2>Diccionario de rimas</h2>
-          <a
-            id="goodrae-link"
-            class="goodrae-btn"
-            href="https://recursosdidacticos.es/goodrae/"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Abrir diccionario inverso Goodrae (RAE) con esta terminación"
-          >
-            Goodrae (RAE) ↗
-          </a>
-        </div>
-
-        <div class="rhyme-target-box">
-          <div class="rhyme-target-info">
-            <span class="label-small">Buscando rima <strong id="rhyme-mode-label">consonante</strong> para:</span>
-            <div class="target-word-row">
-              <input
-                id="rhyme-word-input"
-                class="rhyme-word-input"
-                type="text"
-                placeholder="Palabra o último verso…"
-                aria-label="Palabra base para buscar rima"
-              />
-              <span id="rhyme-ending-pill" class="ending-pill" title="Terminación detectada">—</span>
+      <!-- Escansión visual línea a línea -->
+      <section class="card scansion-card" aria-label="Análisis métrico">
+          <div class="card-header-row">
+            <h2>Escansión</h2>
+            <div class="legend-inline">
+              <span class="leg leg-sinalefa">Sinalefa</span>
+              <span class="leg leg-hiato">Hiato</span>
+              <span class="leg leg-dieresis">Diéresis</span>
+              <span class="leg leg-sineresis">Sinéresis</span>
             </div>
           </div>
-          <p id="rhyme-context-hint" class="rhyme-context-hint">
-            Escribe un verso o selecciona uno en el análisis para sugerir palabras que rimen.
-          </p>
-        </div>
-
-        <!-- Filtro por temática -->
-        <div class="topic-section">
-          <label for="topic-input" class="label-small">Filtrar o asociar por temática:</label>
-          <div class="topic-input-row">
-            <input
-              id="topic-input"
-              type="text"
-              placeholder="Ej: naturaleza, mar, amor, noche…"
-              aria-label="Temática para filtrar rimas"
-            />
-            <button id="btn-search-rhymes" class="btn btn-secondary" type="button">Buscar</button>
+          <div id="scansion-list" class="scansion-list">
+            <p class="empty-state">Escribe tus versos para ver sílabas y rima.</p>
           </div>
-          <div class="topic-chips" role="group" aria-label="Temáticas rápidas">
-            <button type="button" class="topic-chip active" data-topic="">Todas</button>
-            <button type="button" class="topic-chip" data-topic="naturaleza">Naturaleza</button>
-            <button type="button" class="topic-chip" data-topic="amor">Amor</button>
-            <button type="button" class="topic-chip" data-topic="tristeza">Desamor / Pena</button>
-            <button type="button" class="topic-chip" data-topic="tiempo">Tiempo</button>
-            <button type="button" class="topic-chip" data-topic="noche">Noche</button>
-            <button type="button" class="topic-chip" data-topic="mar">Mar</button>
-            <button type="button" class="topic-chip" data-topic="cielo">Cielo</button>
-            <button type="button" class="topic-chip" data-topic="alma">Alma</button>
-            <button type="button" class="topic-chip" data-topic="luz">Luz</button>
-            <button type="button" class="topic-chip" data-topic="oscuridad">Sombra</button>
-            <button type="button" class="topic-chip" data-topic="sueño">Sueños</button>
-            <button type="button" class="topic-chip" data-topic="ciudad">Ciudad</button>
-            <button type="button" class="topic-chip" data-topic="música">Música</button>
-            <button type="button" class="topic-chip" data-topic="camino">Viaje</button>
-            <button type="button" class="topic-chip" data-topic="otoño">Otoño</button>
-            <button type="button" class="topic-chip" data-topic="fuego">Fuego</button>
-            <button type="button" class="topic-chip" data-topic="silencio">Silencio</button>
+      </section>
+
+      <!-- Asistente de rimas + Goodrae -->
+      <section class="card rhyme-card" aria-label="Diccionario de rimas">
+          <div class="card-header-row">
+            <h2>Rimas</h2>
+            <a
+              id="goodrae-link"
+              class="goodrae-btn"
+              href="https://recursosdidacticos.es/goodrae/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Abrir diccionario inverso Goodrae (RAE) con esta terminación"
+            >
+              Goodrae (RAE) ↗
+            </a>
           </div>
-        </div>
 
-        <div id="rhyme-status" class="rhyme-status" aria-live="polite"></div>
+          <div class="rhyme-target-box">
+            <div class="rhyme-target-info">
+              <span class="label-small">Buscando rima <strong id="rhyme-mode-label">consonante</strong> para:</span>
+              <div class="target-word-row">
+                <input
+                  id="rhyme-word-input"
+                  class="rhyme-word-input"
+                  type="text"
+                  placeholder="Palabra o verso…"
+                  aria-label="Palabra base para buscar rima"
+                />
+                <span id="rhyme-ending-pill" class="ending-pill" title="Terminación detectada">—</span>
+              </div>
+            </div>
+            <p id="rhyme-context-hint" class="rhyme-context-hint">
+              Selecciona un verso o escribe una palabra.
+            </p>
+          </div>
 
-        <div id="rhyme-results" class="rhyme-results">
-          <p class="empty-state">Las sugerencias de palabras aparecerán aquí. Haz clic en una para insertarla en tu verso.</p>
-        </div>
-    </section>
+          <!-- Filtro por temática -->
+          <div class="topic-section">
+            <label for="topic-input" class="label-small">Temática</label>
+            <div class="topic-input-row">
+              <input
+                id="topic-input"
+                type="text"
+                placeholder="Ej: mar, noche, amor…"
+                aria-label="Temática para filtrar rimas"
+              />
+              <button id="btn-search-rhymes" class="btn btn-secondary" type="button">Buscar</button>
+            </div>
+            <div class="topic-chips" role="group" aria-label="Temáticas rápidas">
+              <button type="button" class="topic-chip active" data-topic="">Todas</button>
+              <button type="button" class="topic-chip" data-topic="naturaleza">Naturaleza</button>
+              <button type="button" class="topic-chip" data-topic="amor">Amor</button>
+              <button type="button" class="topic-chip" data-topic="tristeza">Desamor / Pena</button>
+              <button type="button" class="topic-chip" data-topic="tiempo">Tiempo</button>
+              <button type="button" class="topic-chip" data-topic="noche">Noche</button>
+              <button type="button" class="topic-chip" data-topic="mar">Mar</button>
+              <button type="button" class="topic-chip" data-topic="cielo">Cielo</button>
+              <button type="button" class="topic-chip" data-topic="alma">Alma</button>
+              <button type="button" class="topic-chip" data-topic="luz">Luz</button>
+              <button type="button" class="topic-chip" data-topic="oscuridad">Sombra</button>
+              <button type="button" class="topic-chip" data-topic="sueño">Sueños</button>
+              <button type="button" class="topic-chip" data-topic="ciudad">Ciudad</button>
+              <button type="button" class="topic-chip" data-topic="música">Música</button>
+              <button type="button" class="topic-chip" data-topic="camino">Viaje</button>
+              <button type="button" class="topic-chip" data-topic="otoño">Otoño</button>
+              <button type="button" class="topic-chip" data-topic="fuego">Fuego</button>
+              <button type="button" class="topic-chip" data-topic="silencio">Silencio</button>
+            </div>
+          </div>
+
+          <div id="rhyme-status" class="rhyme-status" aria-live="polite"></div>
+
+          <div id="rhyme-results" class="rhyme-results">
+            <p class="empty-state">Sin sugerencias aún. Elige una palabra o verso.</p>
+          </div>
+      </section>
+    </div>
   </main>
 
   <footer class="app-footer">
